@@ -9,33 +9,172 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-05-27 19:22+0000\n"
-"Last-Translator:  <EMAIL@ADDRESS>\n"
+"Last-Translator: <EMAIL@ADDRESS>\n"
 "Language-Team: Chinese\n"
 "Language: zh\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "Download Error"
-msgstr "下载错误"
+msgid " CH+/CH- or ▲/▼ = next/previous station"
+msgstr ""
+
+msgid " EXIT = back   RED = quit"
+msgstr ""
+
+msgid " INFO = stream details   STOP/EXIT = back"
+msgstr ""
+
+msgid " OK = open folder / playlist, play station"
+msgstr ""
+
+msgid " YELLOW = export bouquet   BLUE = search"
+msgstr ""
+
+msgid " • Browse thousands of radio playlists by genre and country"
+msgstr ""
+
+msgid " • Export a playlist to a favourites bouquet"
+msgstr ""
+
+msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
+msgstr ""
+
+msgid " • Play stations, next/previous with CH+/CH-"
+msgstr ""
+
+msgid " • Search inside any folder or playlist"
+msgstr ""
+
+msgid "%d results for '%s' (EXIT = all)"
+msgstr ""
+
+msgid "Audio codec"
+msgstr ""
+
+msgid "Bouquet created with %d stations"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Codec"
+msgstr ""
+
+msgid "Created by: Lululla"
+msgstr ""
+
+msgid "Do you like RadioGit? Buy me a coffee"
+msgstr ""
+
+msgid "Enjoy your music!"
+msgstr ""
 
 msgid "Exit"
 msgstr "出口"
 
-msgid "Export TV"
-msgstr "出口电视"
+msgid ""
+"Export '%s' to a favourites bouquet?\n"
+"\n"
+"It may take some time depending on the number of stations."
+msgstr ""
 
-msgid "Filter this category..."
-msgstr "过滤此类别..."
+msgid "Export bouquet"
+msgstr ""
 
-msgid "No channels found in search!!!"
-msgstr "搜索中未找到频道！"
+msgid "Export failed"
+msgstr ""
 
-msgid "Radio N°%s"
-msgstr "无线电 N°%s"
+msgid "Features:"
+msgstr ""
+
+msgid ""
+"Folder: %s\n"
+"\n"
+"OK = open"
+msgstr ""
+
+msgid "Genre: %s"
+msgstr ""
+
+msgid "GitHub request limit reached, try again in an hour"
+msgstr ""
+
+msgid "Info"
+msgstr ""
+
+msgid "Item %d / %d"
+msgstr ""
+
+msgid "Keys in the browser:"
+msgstr ""
+
+msgid "Keys in the player:"
+msgstr ""
+
+msgid "Loading data... Please wait"
+msgstr ""
+
+msgid "Loading folder..."
+msgstr ""
+
+msgid "Loading folders..."
+msgstr ""
+
+msgid "Loading playlist..."
+msgstr ""
+
+msgid "Network error, try again later"
+msgstr ""
+
+msgid "Network error: %s"
+msgstr ""
+
+msgid "No data available"
+msgstr ""
+
+msgid "No results"
+msgstr ""
+
+msgid "No results for '%s'"
+msgstr ""
+
+msgid "No stations found in this playlist"
+msgstr ""
+
+msgid ""
+"Playlist: %s\n"
+"\n"
+"OK = open\n"
+"YELLOW = export bouquet"
+msgstr ""
+
+msgid "Playlists: github.com/%s"
+msgstr ""
+
+msgid "RadioGit Info"
+msgstr ""
+
+msgid "Scroll"
+msgstr ""
 
 msgid "Search"
 msgstr "搜索"
 
-msgid "Select"
-msgstr "选择"
+msgid "Search in this list..."
+msgstr ""
+
+msgid "Server error %s"
+msgstr ""
+
+msgid "Station %d / %d"
+msgstr ""
+
+msgid "This folder is empty"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
+msgstr ""

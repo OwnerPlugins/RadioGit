@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: 2026-05-27 19:18+0000\n"
-"Last-Translator:  <EMAIL@ADDRESS>\n"
+"Last-Translator: <EMAIL@ADDRESS>\n"
 "Language-Team: Italian <tp@lists.linux.it>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
@@ -17,26 +17,175 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Download Error"
-msgstr "Errore di download"
+msgid " CH+/CH- or ▲/▼ = next/previous station"
+msgstr " CH+/CH- o ▲/▼ = stazione successiva/precedente"
+
+msgid " EXIT = back   RED = quit"
+msgstr " EXIT = indietro   ROSSO = esci"
+
+msgid " INFO = stream details   STOP/EXIT = back"
+msgstr " INFO = dettagli stream   STOP/EXIT = indietro"
+
+msgid " OK = open folder / playlist, play station"
+msgstr " OK = apri cartella / playlist, ascolta stazione"
+
+msgid " YELLOW = export bouquet   BLUE = search"
+msgstr " GIALLO = esporta bouquet   BLU = cerca"
+
+msgid " • Browse thousands of radio playlists by genre and country"
+msgstr " • Sfoglia migliaia di playlist radio per genere e paese"
+
+msgid " • Export a playlist to a favourites bouquet"
+msgstr " • Esporta una playlist in un bouquet dei preferiti"
+
+msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
+msgstr " • Skin ibrida per HD / FHD / WQHD / UHD"
+
+msgid " • Play stations, next/previous with CH+/CH-"
+msgstr " • Ascolta le stazioni, successiva/precedente con CH+/CH-"
+
+msgid " • Search inside any folder or playlist"
+msgstr " • Cerca in qualsiasi cartella o playlist"
+
+msgid "%d results for '%s' (EXIT = all)"
+msgstr "%d risultati per '%s' (EXIT = tutti)"
+
+msgid "Audio codec"
+msgstr "Codec audio"
+
+msgid "Bouquet created with %d stations"
+msgstr "Bouquet creato con %d stazioni"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Created by: Lululla"
+msgstr "Creato da: Lululla"
+
+msgid "Do you like RadioGit? Buy me a coffee"
+msgstr "Ti piace RadioGit? Offrimi un caffè"
+
+msgid "Enjoy your music!"
+msgstr "Buon ascolto!"
 
 msgid "Exit"
-msgstr "Uscita"
+msgstr "Esci"
 
-msgid "Export TV"
-msgstr "Esporta TV"
-
-msgid "Filter this category..."
-msgstr "Filtra questa categoria..."
-
-msgid "No channels found in search!!!"
-msgstr "Nessun canale trovato nella ricerca!!!"
-
-msgid "Radio N°%s"
+msgid ""
+"Export '%s' to a favourites bouquet?\n"
+"\n"
+"It may take some time depending on the number of stations."
 msgstr ""
+"Esportare '%s' in un bouquet dei preferiti?\n"
+"\n"
+"Può richiedere un po' di tempo, in base al numero di stazioni."
+
+msgid "Export bouquet"
+msgstr "Esporta bouquet"
+
+msgid "Export failed"
+msgstr "Esportazione non riuscita"
+
+msgid "Features:"
+msgstr "Funzioni:"
+
+msgid ""
+"Folder: %s\n"
+"\n"
+"OK = open"
+msgstr ""
+"Cartella: %s\n"
+"\n"
+"OK = apri"
+
+msgid "Genre: %s"
+msgstr "Genere: %s"
+
+msgid "GitHub request limit reached, try again in an hour"
+msgstr "Raggiunto il limite di richieste a GitHub, riprova tra un'ora"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Item %d / %d"
+msgstr "Elemento %d / %d"
+
+msgid "Keys in the browser:"
+msgstr "Tasti nell'elenco:"
+
+msgid "Keys in the player:"
+msgstr "Tasti nel player:"
+
+msgid "Loading data... Please wait"
+msgstr "Caricamento dati... Attendere"
+
+msgid "Loading folder..."
+msgstr "Caricamento cartella..."
+
+msgid "Loading folders..."
+msgstr "Caricamento cartelle..."
+
+msgid "Loading playlist..."
+msgstr "Caricamento playlist..."
+
+msgid "Network error, try again later"
+msgstr "Errore di rete, riprova più tardi"
+
+msgid "Network error: %s"
+msgstr "Errore di rete: %s"
+
+msgid "No data available"
+msgstr "Nessun dato disponibile"
+
+msgid "No results"
+msgstr "Nessun risultato"
+
+msgid "No results for '%s'"
+msgstr "Nessun risultato per '%s'"
+
+msgid "No stations found in this playlist"
+msgstr "Nessuna stazione in questa playlist"
+
+msgid ""
+"Playlist: %s\n"
+"\n"
+"OK = open\n"
+"YELLOW = export bouquet"
+msgstr ""
+"Playlist: %s\n"
+"\n"
+"OK = apri\n"
+"GIALLO = esporta bouquet"
+
+msgid "Playlists: github.com/%s"
+msgstr "Playlist: github.com/%s"
+
+msgid "RadioGit Info"
+msgstr "Info RadioGit"
+
+msgid "Scroll"
+msgstr "Scorri"
 
 msgid "Search"
-msgstr "Ricerca"
+msgstr "Cerca"
 
-msgid "Select"
-msgstr "Selezionare"
+msgid "Search in this list..."
+msgstr "Cerca in questo elenco..."
+
+msgid "Server error %s"
+msgstr "Errore del server %s"
+
+msgid "Station %d / %d"
+msgstr "Stazione %d / %d"
+
+msgid "This folder is empty"
+msgstr "Questa cartella è vuota"
+
+msgid "Title"
+msgstr "Titolo"
+
+msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
+msgstr "BENVENUTO NEL PLUGIN RADIOGIT DI LULULLA"

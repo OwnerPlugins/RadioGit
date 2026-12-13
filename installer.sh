@@ -1,7 +1,7 @@
 #!/bin/bash
 
-version='1.2'
-changelog='\nRecoded tag stream'
+version='2.0'
+changelog='\nRestyle gui and code'
 
 TMPPATH=/tmp/RadioGit-install
 FILEPATH=/tmp/RadioGit-main.tar.gz

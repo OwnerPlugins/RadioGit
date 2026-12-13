@@ -1,43 +1,80 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
+"""
+#########################################################
+#                                                       #
+#  RadioGit Plugin                                      #
+#  Created by Lululla (https://github.com/Belfagor2005) #
+#  License: CC BY-NC-SA 4.0                             #
+#  https://creativecommons.org/licenses/by-nc-sa/4.0    #
+#                                                       #
+#  Features:                                            #
+#    - Browse M3U radio playlists stored on GitHub      #
+#    - Play stations, next/previous with CH+/CH-        #
+#    - Search inside any folder or playlist             #
+#    - Export a playlist to a favourites bouquet        #
+#    - Hybrid skin: HD / FHD / WQHD / UHD               #
+#    - Non-blocking network I/O                         #
+#                                                       #
+#  Credits:                                             #
+#    - Original concept by Lululla                      #
+#    - Playlists by junguler (m3u-radio-music-playlists)#
+#                                                       #
+#  Usage of this code without proper attribution        #
+#  is strictly prohibited.                              #
+#  For modifications and redistribution,                #
+#  please maintain this credit header.                  #
+#########################################################
+"""
 from __future__ import absolute_import, print_function
 
+import hashlib
+import io
+import json
+import ssl
+from glob import glob
+from os import makedirs, remove
+from os.path import exists, getsize, join
+from re import compile as re_compile, sub
 
-# Standard library
-from os import stat, remove
-from os.path import exists, isfile
-from re import sub, compile, DOTALL
-from sys import stdout, stderr, version_info
-from traceback import print_exc
+from six.moves.urllib.error import HTTPError
+from six.moves.urllib.parse import quote
+from six.moves.urllib.request import Request, urlopen
+from twisted.internet.threads import deferToThread
 
-# Third-party
-import requests
-from six import text_type
-
-# Enigma2 - enigma
 from enigma import (
-    addFont,
     RT_HALIGN_LEFT,
     RT_VALIGN_CENTER,
-    eTimer,
     eListboxPythonMultiContent,
+    ePicLoad,
     eServiceReference,
-    iPlayableService,
-    iServiceInformation,
+    eTimer,
     gFont,
+    iServiceInformation,
     loadPNG,
-    getDesktop,
 )
 
-# Enigma2 - Components
+try:
+    from Components.AVSwitch import AVSwitch
+except ImportError:
+    from Components.AVSwitch import eAVControl as AVSwitch
 from Components.ActionMap import ActionMap
-from Components.Button import Button
 from Components.Label import Label
 from Components.MenuList import MenuList
-from Components.MultiContent import MultiContentEntryPixmapAlphaTest, MultiContentEntryText
-from Components.ServiceEventTracker import ServiceEventTracker, InfoBarBase
+from Components.MultiContent import MultiContentEntryText
+from Components.Pixmap import Pixmap
+from Components.ScrollLabel import ScrollLabel
+from Components.ServiceEventTracker import InfoBarBase
 
-# Enigma2 - Screens
+try:
+    from Components.MultiContent import (
+        MultiContentEntryPixmapAlphaBlend as MultiContentEntryPixmap,
+    )
+except ImportError:
+    from Components.MultiContent import (
+        MultiContentEntryPixmapAlphaTest as MultiContentEntryPixmap,
+    )
+
 from Screens.InfoBarGenerics import (
     InfoBarAudioSelection,
     InfoBarMenu,
@@ -48,664 +85,678 @@ from Screens.InfoBarGenerics import (
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
+from Tools.Directories import SCOPE_PLUGINS, resolveFilename
 
-from . import _
+from . import _, __version__
 from . import Utils
-"""
-#########################################################
-#                                                       #
-#  Archimede Radio Git Plugin                           #
-#  Version: 1.2                                         #
-#  Created by Lululla (https://github.com/Belfagor2005) #
-#  License: CC BY-NC-SA 4.0                             #
-#  https://creativecommons.org/licenses/by-nc-sa/4.0    #
-#  Last Modified: "11:56 - 20250526"                    #
-#                                                       #
-#  Credits:                                             #
-#  - Original concept by Lululla                        #
-#  Usage of this code without proper attribution        #
-#  is strictly prohibited.                              #
-#  For modifications and redistribution,                #
-#  please maintain this credit header.                  #
-#########################################################
-"""
+from .lib.skin_scaler import get_scaler
+
 __author__ = "Lululla"
 
-PY3 = version_info.major >= 3
-plugin_path = '/usr/lib/enigma2/python/Plugins/Extensions/RadioGit'
-screenwidth = getDesktop(0).size()
-screen_width = screenwidth.width()
-skin_path = plugin_path + '/skin'
+# ---------------------------------------------------------------------------
+# constants
+# ---------------------------------------------------------------------------
+PLUGIN_PATH = resolveFilename(SCOPE_PLUGINS, "Extensions/RadioGit")
+SKIN_PATH = join(PLUGIN_PATH, "skin")
+TEMPLATES = join(SKIN_PATH, "templates")
+CACHE_DIR = "/tmp/radiogit"
 
+TITLE_PLUG = "Radio Git"
+DESC_PLUGIN = "Browse and play M3U radio playlists stored on GitHub"
 
+# GitHub repository with the playlists. The git "trees" API is used to list
+# folders because, unlike the "contents" API, it is not capped at 1000
+# entries (some folders of this repository hold more than 5000 playlists).
+REPO = "junguler/m3u-radio-music-playlists"
+BRANCH = "main"
+TREE_URL = "https://api.github.com/repos/%s/git/trees/%s"
+RAW_URL = "https://raw.githubusercontent.com/%s/%s/%s"
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36"
+)
+TIMEOUT = 20
+MAX_PLAYLIST_BYTES = 8 * 1024 * 1024
+SERVICE_TYPE = "4097"
+
+KIND_FOLDER = "folder"
+KIND_PLAYLIST = "playlist"
+KIND_STATION = "station"
+
+scaler = get_scaler()
 aspect_manager = Utils.AspectManager()
-# restore_aspect
-
-if PY3:
-    import html
-    html_unescape = html.unescape
-else:
-    import HTMLParser
-    html_unescape = HTMLParser.HTMLParser().unescape
 
 
-if exists('/var/lib/dpkg/status'):
-    skin_path = skin_path + '/skin_cvs/'
-else:
-    skin_path = skin_path + '/skin_pli/'
+# ---------------------------------------------------------------------------
+# small helpers
+# ---------------------------------------------------------------------------
+def load_skin(template):
+    """Return the hybrid template scaled to the current framebuffer."""
+    return scaler.load(join(TEMPLATES, template), SKIN_PATH)
 
 
-try:
-    from urllib import unquote
-except ImportError:
-    from urllib.parse import unquote
+def image(name):
+    """Resolution specific bitmap: images/<name>_<hd|fhd|wqhd|uhd>.png"""
+    return join(SKIN_PATH, "images", "%s_%s.png" % (name, scaler.tag))
 
 
-try:
-    addFont('%s/kbradio.ttf' % plugin_path, 'KBRadio', 100, 1)
-except Exception as ex:
-    print('addfont', ex)
-
-
-def trace_error():
+def make_timer(callback):
+    """eTimer that works on both OE-A (timeout.connect) and DreamOS."""
+    timer = eTimer()
     try:
-        print_exc(file=stdout)
-        with open("/tmp/logm3u.log", "a", encoding='utf-8') as log_file:
-            print_exc(file=log_file)
+        timer._conn = timer.timeout.connect(callback)
+    except AttributeError:
+        timer.callback.append(callback)
+    return timer
+
+
+def ensure_cache():
+    if not exists(CACHE_DIR):
+        try:
+            makedirs(CACHE_DIR)
+        except OSError as e:
+            print("[RadioGit] cannot create cache dir:", e)
+
+
+def clear_cache():
+    """Delete only files created by this plugin."""
+    for f in glob(join(CACHE_DIR, "*")):
+        try:
+            remove(f)
+        except OSError:
+            pass
+
+
+def to_text(data):
+    if isinstance(data, bytes):
+        return data.decode("utf-8", "replace")
+    return data
+
+
+def service_ref(url, name):
+    ref = "%s:0:1:0:0:0:0:0:0:0:%s:%s" % (
+        SERVICE_TYPE, url.replace(":", "%3a"), name.replace(":", "%3a"))
+    sref = eServiceReference(ref)
+    sref.setName(name)
+    return sref
+
+
+class NetworkError(Exception):
+    pass
+
+
+# ---------------------------------------------------------------------------
+# network (blocking: call through deferToThread)
+# ---------------------------------------------------------------------------
+def http_get(url, accept="*/*", limit=None):
+    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
+    try:
+        resp = urlopen(req, timeout=TIMEOUT)
+    except HTTPError as e:
+        if e.code in (403, 429) and \
+                e.headers.get("X-RateLimit-Remaining") == "0":
+            raise NetworkError(
+                _("GitHub request limit reached, try again in an hour"))
+        raise NetworkError(_("Server error %s") % e.code)
+    except ssl.SSLError:
+        # old images with outdated certificates
+        ctx = ssl._create_unverified_context()
+        resp = urlopen(req, timeout=TIMEOUT, context=ctx)
     except Exception as e:
-        print("Failed to log the error:", e, file=stderr)
+        raise NetworkError(_("Network error: %s") % e)
+    try:
+        return resp.read(limit) if limit else resp.read()
+    finally:
+        resp.close()
 
 
-class GitList(MenuList):
-    def __init__(self, list):
-        MenuList.__init__(self, list, True, eListboxPythonMultiContent)
-        if screen_width >= 1920:
-            self.l.setItemHeight(50)
-            textfont = int(34)
-            self.l.setFont(0, gFont('KBRadio', textfont))
-        else:
-            self.l.setItemHeight(50)
-            textfont = int(24)
-            self.l.setFont(0, gFont('KBRadio', textfont))
+def list_folder(tree, path):
+    """Folders and .m3u files of one repository folder, folders first."""
+    data = json.loads(to_text(http_get(
+        TREE_URL % (REPO, tree), "application/vnd.github+json")))
+    items = []
+    for entry in data.get("tree", []):
+        name = entry.get("path", "")
+        full = (path + "/" + name) if path else name
+        if entry.get("type") == "tree" and not name.startswith("."):
+            items.append({"name": name, "kind": KIND_FOLDER,
+                          "sha": entry.get("sha"), "path": full})
+        elif entry.get("type") == "blob" and name.lower().endswith(".m3u"):
+            items.append({"name": name[:-4], "kind": KIND_PLAYLIST,
+                          "path": full,
+                          "url": RAW_URL % (REPO, BRANCH,
+                                            quote(full.encode("utf-8")))})
+    items.sort(key=lambda i: (i["kind"] != KIND_FOLDER, i["name"].lower()))
+    return items
 
 
-def GitListEntry(name, item):
-    if name is None:
-        name = ""
-    res = [(name, item)]
-    icon = "/skin/icons/radio.png"
-    if "Folder" in name:
-        icon = "/skin/icons/link.png"
-    pngx = plugin_path + icon
-    text_width = 1050 if screen_width >= 1920 else 690
-    res.append(
-        MultiContentEntryPixmapAlphaTest(
-            pos=(
-                5, 5), size=(
-                40, 40), png=loadPNG(pngx)))
-    res.append(
-        MultiContentEntryText(
-            pos=(
-                60,
-                0),
-            size=(
-                text_width,
-                50),
-            text=name,
-            font=0,
-            flags=RT_HALIGN_LEFT | RT_VALIGN_CENTER))
-    return res
+_ATTR_RE = re_compile(r'([\w-]+)="([^"]*)"')
 
 
-def showlist(data, list):
-    icount = 0
-    plist = []
-    for line in data:
-        name = data[icount]
-        plist.append(GitListEntry(name, icount))
-        icount += 1
-        list.setList(plist)
+def _split_extinf(line):
+    """'#EXTINF:-1 a="x,y",Name' -> ('-1 a="x,y"', 'Name')."""
+    body = line[8:]
+    quoted = False
+    for i, ch in enumerate(body):
+        if ch == '"':
+            quoted = not quoted
+        elif ch == "," and not quoted:
+            return body[:i], body[i + 1:]
+    return body, ""
 
 
-def decode_html_entities(text):
-    text = html_unescape(text)
-
-    def fix_numeric_entity(match):
-        code = int(match.group(1))
-        try:
-            return text_type(chr(code))
-        except ValueError:
-            return match.group(0)
-
-    text = sub(r'&#(\d+);', fix_numeric_entity, text)
-    text = sub(r'%[0-9a-fA-F]{2}', '', text)
-    text = text.replace('\r', '').replace('\n', '').strip()
-    return text
-
-
-class M3URepoExplorer:
-    def __init__(self, repo_url):
-        self.repo_url = repo_url
-
-    def get_contents(self, url):
-        response = requests.get(url)
-        if response.status_code == 200:
-            return response.json()
-        else:
-            print("Error Requests:", response.status_code)
-            return []
-
-    def fetch_m3u_files(self, url, folder_name=""):
-        contents = self.get_contents(url)
-        result = []
-
-        for item in contents:
-            name = item.get("name", "")
-            # path = item.get("path", "")
-            url = item.get("url", "")
-            item_type = item.get("type", "")
-
-            if item_type == "file" and name.endswith(".m3u"):
-                full_name = "{}/{}".format(folder_name,
-                                           name[:-4]) if folder_name else name[:-4]
-                result.append(
-                    {"Name": full_name, "url": item.get("download_url")})
-            elif item_type == "dir":
-                result.append({"Name": "Folder: " + name, "url": url})
-        return result
-
-    def display_files(self):
-        contents = self.fetch_m3u_files(self.repo_url)
-        results = []
-        for item in contents:
-            name = item['Name']
-            url = item.get('url', '')
-            results.append({"Name": name, "url": url})
-        return results
+def parse_m3u(text):
+    """Return a list of stations {name, url, logo, group}."""
+    stations = []
+    info = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if line.upper().startswith("#EXTINF"):
+            attrs, name = _split_extinf(line)
+            values = dict(_ATTR_RE.findall(attrs))
+            info = {
+                "name": Utils.html_unescape(name.strip()),
+                "logo": values.get("tvg-logo") or values.get("tv-logo") or
+                values.get("logo") or "",
+                "group": values.get("group-title", ""),
+            }
+        elif line.startswith("#"):
+            continue
+        elif "://" in line:
+            station = info or {"name": "", "logo": "", "group": ""}
+            station["url"] = line
+            if not station["name"]:
+                station["name"] = line
+            station["kind"] = KIND_STATION
+            stations.append(station)
+            info = None
+    return stations
 
 
-class m3uiptv1(Screen):
+def load_playlist(url):
+    data = http_get(url, limit=MAX_PLAYLIST_BYTES)
+    return parse_m3u(to_text(data))
+
+
+def download_logo(url):
+    ensure_cache()
+    target = join(CACHE_DIR, hashlib.md5(url.encode("utf-8")).hexdigest())
+    if not exists(target) or getsize(target) == 0:
+        data = http_get(url, limit=2 * 1024 * 1024)
+        with open(target, "wb") as f:
+            f.write(data)
+    return target
+
+
+# ---------------------------------------------------------------------------
+# bouquet export
+# ---------------------------------------------------------------------------
+def export_bouquet(name, stations):
+    """Write the stations to userbouquet.lululla_<name>.<tv|radio>."""
+    btype = "radio" if "radio" in name.lower() else "tv"
+    tag = "2" if btype == "radio" else "1"
+    safe = sub(r"[^\w]+", "_", name).strip("_").lower() or "radiogit"
+    bouquet = "userbouquet.lululla_%s.%s" % (safe, btype)
+    lines = ["#NAME %s (%s)" % (name, btype.upper())]
+    for st in stations:
+        url = st["url"].replace(":", "%3a")
+        title = st["name"].replace(":", "%3a")
+        lines.append("#SERVICE %s:0:%s:0:0:0:0:0:0:0:%s:%s" % (
+            SERVICE_TYPE, tag, url, title))
+        lines.append("#DESCRIPTION %s" % st["name"])
+    with io.open(join("/etc/enigma2", bouquet), "w", encoding="utf-8") as f:
+        f.write(u"\n".join(lines) + u"\n")
+
+    index = join("/etc/enigma2", "bouquets.%s" % btype)
+    content = u""
+    if exists(index):
+        with io.open(index, "r", encoding="utf-8", errors="ignore") as f:
+            content = f.read()
+    if bouquet not in content:
+        with io.open(index, "a", encoding="utf-8") as f:
+            f.write(u'#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "%s" '
+                    u'ORDER BY bouquet\n' % bouquet)
+    Utils.ReloadBouquets()
+    return len(stations)
+
+
+# ---------------------------------------------------------------------------
+# list widget
+# ---------------------------------------------------------------------------
+class RadioGitList(MenuList):
+    ITEM_H = 60
+
+    def __init__(self, width_fhd=1110):
+        MenuList.__init__(self, [], True, eListboxPythonMultiContent)
+        self.width_fhd = width_fhd
+        self.l.setItemHeight(scaler.px(self.ITEM_H))
+        self.l.setFont(0, gFont("Regular", scaler.font(32)))
+        self._icons = {}
+
+    def icon(self, kind):
+        if kind not in self._icons:
+            self._icons[kind] = loadPNG(image("ico_" + kind))
+        return self._icons[kind]
+
+    def build(self, item):
+        h = scaler.px(self.ITEM_H)
+        ico = scaler.px(40)
+        text_x = scaler.px(76)
+        return [
+            item,
+            MultiContentEntryPixmap(
+                pos=(scaler.px(18), (h - ico) // 2), size=(ico, ico),
+                png=self.icon(item["kind"])),
+            MultiContentEntryText(
+                pos=(text_x, 0),
+                size=(scaler.px(self.width_fhd) - text_x - scaler.px(20), h),
+                font=0, text=item["name"], color=0xECE6F5,
+                color_sel=0xFFFFFF, flags=RT_HALIGN_LEFT | RT_VALIGN_CENTER),
+        ]
+
+    def set_items(self, items, index=0):
+        self.l.setList([self.build(i) for i in items])
+        if items:
+            self.moveToIndex(min(index, len(items) - 1))
+
+    def current_item(self):
+        cur = self.getCurrent()
+        return cur[0] if cur else None
+
+
+# ---------------------------------------------------------------------------
+# screens
+# ---------------------------------------------------------------------------
+class RadioGitMain(Screen):
+    # NOTE: Screen is a dict - never shadow dict methods (items, keys,
+    # values, get, ...) with attributes, enigma2 calls them on close.
+
     def __init__(self, session):
-        if screen_width == 1920:
-            path = skin_path + 'Screen_new.xml'
-        else:
-            path = skin_path + 'Screen.xml'
-        with open(path, 'r') as f:
-            self.skin = f.read()
-        self.session = session
+        self.skin = load_skin("main.xml")
         Screen.__init__(self, session)
-        self.name = "Radio Git"
-        self.url = "https://api.github.com/repos/junguler/m3u-radio-music-playlists/contents/"
-        self.list = []
-        self["list"] = GitList([])
-        self['title'] = Label('Radio Git')
-        self["text"] = Label('Choice')
-        self["red"] = Button(_("Exit"))
-        self["green"] = Button(_("Select"))
-        self["yellow"] = Button(_("Export TV"))
-        self["blue"] = Button(_("Search"))
-        self["blue"].hide()
-        self["yellow"].hide()
-        self["setupActions"] = ActionMap(
-            ["SetupActions", "ColorActions", "TimerEditActions"],
+        self.setTitle(TITLE_PLUG)
+
+        self["title"] = Label(TITLE_PLUG)
+        self["name"] = Label(_("Loading data... Please wait"))
+        self["status"] = Label("")
+        self["text"] = Label("")
+        self["poster"] = Pixmap()
+        self["menulist"] = RadioGitList()
+        self["key_red"] = Label(_("Exit"))
+        self["key_yellow"] = Label(_("Export bouquet"))
+        self["key_blue"] = Label(_("Search"))
+        self["key_info"] = Label(_("Info"))
+        self["version"] = Label("v%s  ·  by Lululla" % __version__)
+
+        # navigation stack: one frame per opened folder / playlist
+        self.stack = []
+        self.entries = []
+        self.busy = False
+        self._side_token = None
+        self._picload = ePicLoad()
+        self._side_timer = make_timer(self.update_side_panel)
+
+        self["actions"] = ActionMap(
+            ["OkCancelActions", "ColorActions", "DirectionActions",
+             "EPGSelectActions"],
             {
-                "red": self.close,
-                "green": self.okClicked,
-                "cancel": self.cancel,
-                "ok": self.okClicked
-            },
-            -2
-        )
-        self.onLayoutFinish.append(self.openTest)
+                "up": lambda: self.move("up"),
+                "down": lambda: self.move("down"),
+                "left": lambda: self.move("pageUp"),
+                "right": lambda: self.move("pageDown"),
+                "ok": self.ok,
+                "cancel": self.back,
+                "red": self.exit,
+                "yellow": self.export,
+                "blue": self.search,
+                "info": lambda: self.session.open(RadioGitInfo),
+            }, -1)
 
-    def openTest(self):
-        self.names = []
-        self.urls = []
-        idxl = 0
-        explorer = M3URepoExplorer(self.url)
-        results = explorer.display_files()
-        for item in results:
-            name = item['Name']
-            url = item['url']
+        self.onLayoutFinish.append(self.load_root)
+        self.onClose.append(self.stop_timers)
 
-            self.names.append(name)
-            self.urls.append(url)
-            idxl += 1
+    # -- helpers ----------------------------------------------------------
+    def stop_timers(self):
+        self._side_timer.stop()
 
-        sorted_names_urls = sorted(
-            zip(self.names, self.urls), key=lambda x: x[0])
-        self.names, self.urls = zip(*sorted_names_urls)
+    def run(self, label, func, callback, *args):
+        """Run blocking func(*args) in a thread, callback on the GUI loop."""
+        if self.busy:
+            return
+        self.busy = True
+        self["status"].setText(label)
 
-        self["text"].text = self.name + _("Radio N°%s") % str(idxl)
-        showlist(self.names, self["list"])
+        def done(result):
+            self.busy = False
+            callback(result)
 
-    def okClicked(self):
-        idx = self["list"].getSelectionIndex()
-        if idx is not None:
-            name = self.names[idx]
-            url = self.urls[idx]
-            if 'Folder' in name:
-                self.session.open(m3uiptv2, name, url)
-            else:
-                self.session.open(m3uiptv4, name, url)
+        def failed(failure):
+            self.busy = False
+            err = failure.value
+            msg = str(err) if isinstance(err, NetworkError) else \
+                _("Network error, try again later")
+            print("[RadioGit] error:", failure.getErrorMessage())
+            self["status"].setText(msg)
+            if not self.stack:
+                self["name"].setText(_("No data available"))
 
-    def cancel(self):
-        Screen.close(self, False)
+        deferToThread(func, *args).addCallbacks(done, failed)
 
+    @property
+    def frame(self):
+        return self.stack[-1] if self.stack else None
 
-class m3uiptv2(Screen):
-    def __init__(self, session, name, url):
-        if screen_width == 1920:
-            path = skin_path + 'Screen_new.xml'
+    def show_frame(self):
+        frame = self.frame
+        items = frame["filtered"] if frame.get("filtered") is not None \
+            else frame["items"]
+        self.entries = items
+        self["menulist"].set_items(items, frame.get("index", 0))
+        if frame["kind"] == KIND_PLAYLIST:
+            self["key_yellow"].setText(_("Export bouquet"))
+        self.on_selection()
+
+    def push(self, title, kind, items, source=None):
+        if self.frame:
+            self.frame["index"] = self["menulist"].getSelectedIndex()
+        self.stack.append({"title": title, "kind": kind, "items": items,
+                           "source": source, "index": 0, "filtered": None})
+        self.show_frame()
+
+    def breadcrumb(self):
+        parts = [f["title"] for f in self.stack[1:]]
+        return "  ›  ".join(parts) if parts else REPO.split("/")[-1]
+
+    # -- loading ----------------------------------------------------------
+    def load_root(self):
+        self.run(_("Loading folders..."), list_folder,
+                 lambda items: self._folder_loaded(TITLE_PLUG, items),
+                 BRANCH, "")
+
+    def _folder_loaded(self, title, items):
+        if not items:
+            self["status"].setText(_("This folder is empty"))
+            return
+        self.push(title, KIND_FOLDER, items)
+
+    def _playlist_loaded(self, item, stations):
+        if not stations:
+            self["status"].setText(_("No stations found in this playlist"))
+            return
+        self.push(item["name"], KIND_PLAYLIST, stations, item)
+
+    # -- navigation -------------------------------------------------------
+    def move(self, direction):
+        getattr(self["menulist"], direction)()
+        self.on_selection()
+
+    def on_selection(self):
+        frame = self.frame
+        item = self["menulist"].current_item()
+        self["name"].setText(self.breadcrumb())
+        if not frame or not item:
+            self["status"].setText(_("No results"))
+            return
+        idx = self["menulist"].getSelectedIndex() + 1
+        total = len(self.entries)
+        if frame["kind"] == KIND_PLAYLIST:
+            self["status"].setText(_("Station %d / %d") % (idx, total))
         else:
-            path = skin_path + 'Screen.xml'
-        with open(path, 'r') as f:
-            self.skin = f.read()
-        self.session = session
-        Screen.__init__(self, session)
-        self.name = name
-        self.url = url
-        self.list = []
-        self["list"] = GitList([])
-        self['title'] = Label('Radio Git')
-        self["text"] = Label(name)
-        self["red"] = Button(_("Exit"))
-        self["green"] = Button(_("Select"))
-        self["yellow"] = Button(_("Export TV"))
-        self["blue"] = Button(_("Search"))
-        self["blue"].hide()
-        self["yellow"].hide()
-        self["setupActions"] = ActionMap(
-            ["SetupActions", "ColorActions", "TimerEditActions"],
-            {
-                "red": self.close,
-                "green": self.okClicked,
-                "cancel": self.cancel,
-                "ok": self.okClicked
-            },
-            -2
-        )
-        self.onLayoutFinish.append(self.openTest)
+            self["status"].setText(_("Item %d / %d") % (idx, total))
+            self["key_yellow"].setText(
+                _("Export bouquet") if item["kind"] == KIND_PLAYLIST else "")
+        self["text"].setText("")
+        # debounce: logo download only once the cursor rests
+        self._side_timer.start(250, True)
 
-    def openTest(self):
-        self.names = []
-        self.urls = []
-        idxl = 0
-        print("self.url =", self.url)
-        explorer = M3URepoExplorer(self.url)
-        results = explorer.display_files()
-        for item in results:
-            name = item['Name']
-            url = item['url']
-            name = unquote(name).strip("\r\n")
-            name = decode_html_entities(name)
-            self.names.append(name)
-            self.urls.append(url)
-            idxl += 1
-
-        sorted_names_urls = sorted(
-            zip(self.names, self.urls), key=lambda x: x[0])
-        self.names, self.urls = zip(*sorted_names_urls)
-
-        self["text"].text = self.name + _("Radio N°%s") % str(idxl)
-        showlist(self.names, self["list"])
-
-    def okClicked(self):
-        idx = self["list"].getSelectionIndex()
-        if idx is not None:
-            name = self.names[idx]
-            url = self.urls[idx]
-            if 'Folder' in name:
-                self.session.open(m3uiptv3, name, url)
-            else:
-                self.session.open(m3uiptv4, name, url)
-
-    def cancel(self):
-        Screen.close(self, False)
-
-
-class m3uiptv3(Screen):
-    def __init__(self, session, name, url):
-        if screen_width == 1920:
-            path = skin_path + 'Screen_new.xml'
+    def ok(self):
+        item = self["menulist"].current_item()
+        if not item or self.busy:
+            return
+        if item["kind"] == KIND_FOLDER:
+            self.run(_("Loading folder..."), list_folder,
+                     lambda items: self._folder_loaded(item["name"], items),
+                     item["sha"], item["path"])
+        elif item["kind"] == KIND_PLAYLIST:
+            self.run(_("Loading playlist..."), load_playlist,
+                     lambda st: self._playlist_loaded(item, st), item["url"])
         else:
-            path = skin_path + 'Screen.xml'
-        with open(path, 'r') as f:
-            self.skin = f.read()
-        self.session = session
-        Screen.__init__(self, session)
-        self.name = name
-        self.url = url
-        self.list = []
-        self["list"] = GitList([])
-        self['title'] = Label('Radio Git')
-        self["text"] = Label(name)
-        self["red"] = Button(_("Exit"))
-        self["green"] = Button(_("Select"))
-        self["yellow"] = Button(_("Export TV"))
-        self["blue"] = Button(_("Search"))
-        self["blue"].hide()
-        self["setupActions"] = ActionMap(
-            ["SetupActions", "ColorActions", "TimerEditActions"],
-            {
-                "red": self.close,
-                "green": self.okClicked,
-                "yellow": self.crea_bouquet,
-                "cancel": self.cancel,
-                "ok": self.okClicked
-            },
-            -2
-        )
-        self.srefOld = self.session.nav.getCurrentlyPlayingServiceReference()
-        self.onLayoutFinish.append(self.openTest)
+            self.session.open(RadioGitPlayer, self.entries,
+                              self["menulist"].getSelectedIndex())
 
-    def crea_bouquet(self, answer=None):
-        if answer is None:
-            self.session.openWithCallback(self.crea_bouquet, MessageBox, _(
-                'Do you want to Convert to favorite .tv ?\n\nAttention!! It may take some time\ndepending on the number of streams contained !!!'))
-        elif answer:
-            self.message2()
-
-    def message2(self):
-        service = '4097'
-        name = self.name
-        url = self.url
-        ch = 0
-        ch = convert_bouquet(service, name, url)
-        if int(ch) > 0:
-            self.session.open(
-                MessageBox, _('bouquets reloaded..\nWith %s channel') %
-                str(ch), MessageBox.TYPE_INFO, timeout=5)
+    def back(self):
+        if self.busy:
+            return
+        frame = self.frame
+        if frame and frame.get("filtered") is not None:
+            frame["filtered"] = None
+            frame["index"] = 0
+            self.show_frame()
+        elif len(self.stack) > 1:
+            self.stack.pop()
+            self.show_frame()
         else:
-            self.session.open(
-                MessageBox,
-                _('Download Error'),
-                MessageBox.TYPE_INFO,
-                timeout=5)
+            self.exit()
 
-    def openTest(self):
-        self.names = []
-        self.urls = []
-        items = []
-        idxl = 0
-        xxxname = '/tmp/' + self.name + '.m3u'
-        explorer = M3URepoExplorer(self.url)
-        results = explorer.display_files()
-        for item in results:
-            name = item['Name']
-            url = item['url']
-            name = unquote(name).strip("\r\n")
-            name = decode_html_entities(name)
-            self.names.append(name)
-            self.urls.append(url)
-            idxl += 1
+    def exit(self):
+        clear_cache()
+        self.close()
 
-        sorted_names_urls = sorted(
-            zip(self.names, self.urls), key=lambda x: x[0])
-        self.names, self.urls = zip(*sorted_names_urls)
-
-        global itemlist
-
-        with open(xxxname, 'w') as outfile:
-            for name, url in zip(self.names, self.urls):
-                url = url.replace('%0a', '').replace('%0A', '').strip("\r\n")
-                nname = '#EXTINF:-1,' + str(name) + '\n'
-                outfile.write(nname)
-                outfile.write(str(url) + '\n')
-
-                item = name + "###" + url + '\n'
-                items.append(item)
-        items.sort()
-        itemlist = items
-
-        self["text"].text = self.name + _("Radio N°%s") % str(idxl)
-        showlist(self.names, self["list"])
-
-    def okClicked(self):
-        idx = self["list"].getSelectionIndex()
-        name = self.names[idx]
-        url = self.urls[idx]
-        if idx is not None:
-            if 'Folder' in name:
-                self.session.open(m3uiptv2, name, url)
-            else:
-                self.session.open(m3uiptv4, name, url)
-
-    def cancel(self):
-        self.session.nav.stopService()
-        self.session.nav.playService(self.srefOld)
-        Screen.close(self, False)
-
-
-class m3uiptv4(Screen):
-    def __init__(self, session, name, url):
-        if screen_width == 1920:
-            path = skin_path + 'Screen_new.xml'
-        else:
-            path = skin_path + 'Screen.xml'
-        with open(path, 'r') as f:
-            self.skin = f.read()
-        self.session = session
-        Screen.__init__(self, session)
-        self.name = name
-        self.url = url
-        self.list = []
-        self["list"] = GitList([])
-        self.currentList = 'list'
-        self['title'] = Label('Radio Git')
-        self["text"] = Label(name)
-        self["red"] = Button(_("Exit"))
-        self["green"] = Button(_("Select"))
-        self["yellow"] = Button(_("Export TV"))
-        self["blue"] = Button(_("Search"))
-        # self["blue"].hide()
-        # self["yellow"].hide()
-        self["setupActions"] = ActionMap(
-            ["SetupActions", "ColorActions", "TimerEditActions"],
-            {
-                "red": self.backhome,
-                "green": self.okClicked,
-                "yellow": self.crea_bouquet,
-                "blue": self.searching,
-                "cancel": self.backhome,
-                "ok": self.okClicked
-            },
-            -2
-        )
-
-        self.srefOld = self.session.nav.getCurrentlyPlayingServiceReference()
-        self.onLayoutFinish.append(self.openTest)
-
-    def backhome(self):
-        if search_ok is True:
-            self.openTest()
-        else:
-            self.close()
-
-    def openTest(self):
-        global search_ok
-        search_ok = False
-        self.cat_list = []
-        self.names = []
-        self.urls = []
-        items = []
-        idxl = 0
-        xxxname = '/tmp/' + self.name + '.m3u'
-        content = Utils.getUrl(self.url)
-        regexcat = 'EXTINF.*?,(.*?)\\n(.*?)\\n'
-        match = compile(regexcat, DOTALL).findall(content)
-        for name, url in match:
-            name = unquote(name).strip("\r\n")
-            name = decode_html_entities(name)
-
-            url = url.replace(" ", "")
-            url = url.replace("\\n", "").replace('\r', '')
-            self.names.append(name)
-            self.urls.append(url)
-            idxl += 1
-
-        sorted_names_urls = sorted(
-            zip(self.names, self.urls), key=lambda x: x[0])
-        # Separiamo nuovamente i nomi e gli URL
-        self.names, self.urls = zip(*sorted_names_urls)
-
-        for name, url in zip(self.names, self.urls):
-            self.cat_list.append(GitListEntry(name, url))
-        self['list'].l.setList(self.cat_list)
-        self['list'].moveToIndex(0)
-
-        # use for search
-        global itemlist
-
-        with open(xxxname, 'w') as outfile:
-            for name, url in zip(self.names, self.urls):
-                url = url.replace('%0a', '').replace('%0A', '').strip("\r\n")
-                nname = '#EXTINF:-1,' + str(name) + '\n'
-                outfile.write(nname)
-                outfile.write(str(url) + '\n')
-                item = name + "###" + url + '\n'
-                items.append(item)
-        items.sort()
-        itemlist = items
-
-        self["text"].text = self.name + _("Radio N°%s") % str(idxl)
-
-    def okClicked(self):
-        try:
-            i = self['list'].getSelectedIndex()
-            self.currentindex = i
-            selection = self['list'].l.getCurrentSelection()
-            if selection is not None:
-                item = self.cat_list[i][0]
-                name = item[0]
-                url = item[1]
-            self.session.open(
-                Playstream2,
-                name,
-                url,
-                self.currentindex,
-                item,
-                self.cat_list)
-        except Exception as error:
-            print('error as:', error)
-            trace_error()
-
-    def searching(self):
+    # -- search -----------------------------------------------------------
+    def search(self):
+        if not self.frame or self.busy:
+            return
         self.session.openWithCallback(
-            self.filterM3u,
-            VirtualKeyBoard,
-            title=_("Filter this category..."),
-            text='')
+            self._search_done, VirtualKeyBoard,
+            title=_("Search in this list..."), text="")
 
-    def filterM3u(self, result):
-        global search_ok
-        if result:
-            try:
-                self.cat_list = []
-                search = result
-                for item in itemlist:
-                    name = item.split('###')[0]
-                    url = item.split('###')[1]
-                    if search.lower() in str(name).lower():
-                        search_ok = True
+    def _search_done(self, text):
+        if not text:
+            return
+        frame = self.frame
+        needle = text.lower()
+        found = [i for i in frame["items"] if needle in i["name"].lower()]
+        if not found:
+            self.session.open(MessageBox, _("No results for '%s'") % text,
+                              MessageBox.TYPE_INFO, timeout=5)
+            return
+        frame["filtered"] = found
+        frame["index"] = 0
+        self.show_frame()
+        self["status"].setText(_("%d results for '%s' (EXIT = all)") % (
+            len(found), text))
 
-                        self.cat_list.append(GitListEntry(name, url))
-                print('len(self.cat_list)=', len(self.cat_list))
-                if len(self.cat_list) < 1:
-                    self.session.open(
-                        MessageBox,
-                        _('No channels found in search!!!'),
-                        MessageBox.TYPE_INFO,
-                        timeout=5)
-                    return
-                else:
-                    self['list'].l.setList(self.cat_list)
-                    self['list'].moveToIndex(0)
-            except Exception as error:
-                print(error)
-                search_ok = False
-
-    def cancel(self):
-        Screen.close(self, False)
-
-    def crea_bouquet(self, answer=None):
-        if answer is None:
-            self.session.openWithCallback(self.crea_bouquet, MessageBox, _(
-                'Do you want to Convert to favorite .tv ?\n\nAttention!!!\n\nIt may take some time\ndepending on the number of streams contained!!!'))
-        elif answer:
-            self.message2()
-
-    def message2(self):
-        service = '4097'
-        name = self.name
-        url = self.url
-        ch = 0
-        ch = convert_bouquet(service, name, url)
-        if int(ch) > 0:
-            self.session.open(
-                MessageBox, _('bouquets reloaded..\nWith %s channel') %
-                str(ch), MessageBox.TYPE_INFO, timeout=5)
+    # -- bouquet ----------------------------------------------------------
+    def export(self):
+        frame = self.frame
+        if not frame or self.busy:
+            return
+        if frame["kind"] == KIND_PLAYLIST:
+            playlist, stations = frame["source"], frame["items"]
         else:
+            playlist = self["menulist"].current_item()
+            if not playlist or playlist["kind"] != KIND_PLAYLIST:
+                return
+            stations = None
+        self.session.openWithCallback(
+            lambda yes: yes and self._export(playlist, stations),
+            MessageBox,
+            _("Export '%s' to a favourites bouquet?\n\n"
+              "It may take some time depending on the number of "
+              "stations.") % playlist["name"],
+            MessageBox.TYPE_YESNO)
+
+    def _export(self, playlist, stations):
+        if stations is None:
+            self.run(_("Loading playlist..."), load_playlist,
+                     lambda st: self._export(playlist, st or []),
+                     playlist["url"])
+            return
+        try:
+            count = export_bouquet(playlist["name"], stations) \
+                if stations else 0
+        except Exception as e:
+            print("[RadioGit] export error:", e)
+            count = 0
+        if count:
             self.session.open(
                 MessageBox,
-                _('Download Error'),
-                MessageBox.TYPE_INFO,
-                timeout=5)
+                _("Bouquet created with %d stations") % count,
+                MessageBox.TYPE_INFO, timeout=5)
+        else:
+            self.session.open(MessageBox, _("Export failed"),
+                              MessageBox.TYPE_ERROR, timeout=5)
+        self.on_selection()
+
+    # -- side panel -------------------------------------------------------
+    def update_side_panel(self):
+        item = self["menulist"].current_item()
+        if not item:
+            return
+        token = object()
+        self._side_token = token
+        if item["kind"] == KIND_STATION:
+            lines = [item["name"]]
+            if item.get("group"):
+                lines.append(_("Genre: %s") % item["group"])
+            lines += ["", item["url"]]
+            self["text"].setText("\n".join(lines))
+        elif item["kind"] == KIND_PLAYLIST:
+            self["text"].setText(
+                _("Playlist: %s\n\nOK = open\nYELLOW = export bouquet")
+                % item["path"])
+        else:
+            self["text"].setText(_("Folder: %s\n\nOK = open") % item["path"])
+
+        url = item.get("logo", "")
+        if url.startswith("http"):
+            deferToThread(download_logo, url).addCallbacks(
+                lambda p: self._side_token is token and self.show_logo(p),
+                lambda f: self._side_token is token and
+                self.show_logo(image("nologo")))
+        else:
+            self.show_logo(image("nologo"))
+
+    def show_logo(self, path):
+        widget = self["poster"]
+        if not widget.instance or not exists(path):
+            return
+        size = widget.instance.size()
+        try:
+            fb = AVSwitch().getFramebufferScale()
+        except Exception:
+            fb = (1, 1)
+        self._picload.setPara([size.width(), size.height(), fb[0], fb[1],
+                               0, 1, "#00000000"])
+        try:
+            if exists("/var/lib/dpkg/status"):  # DreamOS
+                self._picload.startDecode(path, False)
+            else:
+                self._picload.startDecode(path, 0, 0, False)
+            ptr = self._picload.getData()
+        except Exception as e:
+            print("[RadioGit] logo decode:", e)
+            ptr = None
+        if ptr is not None:
+            widget.instance.setPixmap(ptr)
+            widget.show()
+        elif path != image("nologo"):
+            self.show_logo(image("nologo"))
 
 
-class TvInfoBarShowHide():
+# keep the old class name importable for third-party callers
+m3uiptv1 = RadioGitMain
+
+
+class RadioGitInfo(Screen):
+
+    def __init__(self, session):
+        self.skin = load_skin("info.xml")
+        Screen.__init__(self, session)
+        self.setTitle(_("RadioGit Info"))
+        self["title"] = Label(_("WELCOME TO RADIOGIT PLUGIN BY LULULLA"))
+        self["text"] = ScrollLabel("")
+        self["poster"] = Pixmap()
+        self["qr_paypal"] = Pixmap()
+        self["qr_kofi"] = Pixmap()
+        self["lbl_paypal"] = Label("PayPal")
+        self["lbl_kofi"] = Label("Ko-fi")
+        self["coffee"] = Label(
+            u"☕  " + _("Do you like RadioGit? Buy me a coffee"))
+        self["key_ok"] = Label(_("Close"))
+        self["key_scroll"] = Label(_("Scroll"))
+        self["actions"] = ActionMap(
+            ["OkCancelActions", "DirectionActions"],
+            {"ok": self.close, "cancel": self.close,
+             "up": self["text"].pageUp, "down": self["text"].pageDown,
+             "left": self["text"].pageUp, "right": self["text"].pageDown},
+            -2)
+        self.onLayoutFinish.append(self.fill)
+
+    def fill(self):
+        for widget, png in (("poster", "logo.png"),
+                            ("qr_paypal", "qr_paypal.png"),
+                            ("qr_kofi", "qr_kofi.png")):
+            if self[widget].instance:
+                self[widget].instance.setPixmap(
+                    loadPNG(join(SKIN_PATH, "info", png)))
+        text = "\n".join([
+            "RadioGit Plugin  v" + __version__,
+            _("Created by: Lululla"),
+            _("Playlists: github.com/%s") % REPO,
+            "",
+            _("Features:"),
+            _(" • Browse thousands of radio playlists by genre and country"),
+            _(" • Play stations, next/previous with CH+/CH-"),
+            _(" • Search inside any folder or playlist"),
+            _(" • Export a playlist to a favourites bouquet"),
+            _(" • Hybrid skin for HD / FHD / WQHD / UHD"),
+            "",
+            _("Keys in the browser:"),
+            _(" OK = open folder / playlist, play station"),
+            _(" EXIT = back   RED = quit"),
+            _(" YELLOW = export bouquet   BLUE = search"),
+            "",
+            _("Keys in the player:"),
+            _(" CH+/CH- or ▲/▼ = next/previous station"),
+            _(" INFO = stream details   STOP/EXIT = back"),
+            "",
+            _("Enjoy your music!"),
+        ])
+        self["text"].setText(text)
+
+
+# ---------------------------------------------------------------------------
+# player
+# ---------------------------------------------------------------------------
+class TvInfoBarShowHide(object):
+    """Infobar show/hide driven by OK, auto-hide after 10 seconds."""
     STATE_HIDDEN = 0
-    STATE_HIDING = 1
-    STATE_SHOWING = 2
-    STATE_SHOWN = 3
-    FLAG_CENTER_DVB_SUBS = 2048
+    STATE_SHOWN = 1
     skipToggleShow = False
 
     def __init__(self):
-        self["ShowHideActions"] = ActionMap(["InfobarShowHideActions"],
-                                            {"toggleShow": self.OkPressed,
-                                             "hide": self.hide}, 0)
-        self.__event_tracker = ServiceEventTracker(
-            screen=self, eventmap={
-                iPlayableService.evStart: self.serviceStarted})
+        self["ShowHideActions"] = ActionMap(
+            ["InfobarShowHideActions"],
+            {"toggleShow": self.toggleShow, "hide": self.hide}, 0)
         self.__state = self.STATE_SHOWN
-        self.__locked = 0
-        self.hideTimer = eTimer()
-        try:
-            self.hideTimer_conn = self.hideTimer.timeout.connect(
-                self.doTimerHide)
-        except BaseException:
-            self.hideTimer.callback.append(self.doTimerHide)
+        self.hideTimer = make_timer(self.doTimerHide)
         self.hideTimer.start(10000, True)
         self.onShow.append(self.__onShow)
         self.onHide.append(self.__onHide)
 
-    def OkPressed(self):
-        self.toggleShow()
-
     def __onShow(self):
         self.__state = self.STATE_SHOWN
-        self.startHideTimer()
+        self.hideTimer.start(10000, True)
 
     def __onHide(self):
         self.__state = self.STATE_HIDDEN
 
-    def serviceStarted(self):
-        if self.execing:
-            self.doShow()
-
-    def startHideTimer(self):
-        if self.__state == self.STATE_SHOWN and not self.__locked:
-            self.hideTimer.stop()
-            self.hideTimer.start(10000, True)
-        elif hasattr(self, "pvrStateDialog"):
-            self.hideTimer.stop()
-        self.skipToggleShow = False
-
     def doShow(self):
-        self.hideTimer.stop()
         self.show()
-        self.startHideTimer()
 
     def doTimerHide(self):
         self.hideTimer.stop()
@@ -713,38 +764,19 @@ class TvInfoBarShowHide():
             self.hide()
 
     def toggleShow(self):
-        if self.skipToggleShow:
-            self.skipToggleShow = False
-            return
         if self.__state == self.STATE_HIDDEN:
             self.show()
-            self.hideTimer.stop()
         else:
             self.hide()
-            self.startHideTimer()
 
     def lockShow(self):
-        try:
-            self.__locked += 1
-        except BaseException:
-            self.__locked = 0
-        if self.execing:
-            self.show()
-            self.hideTimer.stop()
-            self.skipToggleShow = False
+        self.show()
 
     def unlockShow(self):
-        try:
-            self.__locked -= 1
-        except BaseException:
-            self.__locked = 0
-        if self.__locked < 0:
-            self.__locked = 0
-        if self.execing:
-            self.startHideTimer()
+        pass
 
 
-class Playstream2(
+class RadioGitPlayer(
     InfoBarBase,
     InfoBarMenu,
     InfoBarSeek,
@@ -754,258 +786,105 @@ class Playstream2(
     TvInfoBarShowHide,
     Screen
 ):
-    STATE_IDLE = 0
-    STATE_PLAYING = 1
-    STATE_PAUSED = 2
-    ENABLE_RESUME_SUPPORT = True
+    ENABLE_RESUME_SUPPORT = False
     ALLOW_SUSPEND = True
-    screen_timeout = 10000
 
-    def __init__(self, session, name, url, index, item, cat_list):
-        global streaml, _session
+    def __init__(self, session, stations, index):
         Screen.__init__(self, session)
-        self.session = session
-        _session = session
-        self.skinName = 'MoviePlayer'
-        self.currentindex = index
-        self.item = item
-        self.itemscount = len(cat_list)
-        self.list = cat_list
-        streaml = False
-        for cls in (
-            InfoBarBase,
-            InfoBarMenu,
-            InfoBarSeek,
-            InfoBarAudioSelection,
-            InfoBarSubtitleSupport,
-            InfoBarNotifications,
-            TvInfoBarShowHide
-        ):
+        self.skinName = "MoviePlayer"
+        for cls in (InfoBarBase, InfoBarMenu, InfoBarSeek,
+                    InfoBarAudioSelection, InfoBarSubtitleSupport,
+                    InfoBarNotifications, TvInfoBarShowHide):
             cls.__init__(self)
-        self.service = None
-        self.url = url.strip()
-        self.name = name.replace('%20', ' ')
-        self.state = self.STATE_PLAYING
+        self.stations = stations
+        self.index = index
         self.srefInit = self.session.nav.getCurrentlyPlayingServiceReference()
-        self['actions'] = ActionMap(['MoviePlayerActions',
-                                     'MovieSelectionActions',
-                                     'MediaPlayerActions',
-                                     'EPGSelectActions',
-                                     'OkCancelActions',
-                                     'InfobarShowHideActions',
-                                     'InfobarActions',
-                                     'DirectionActions',
-                                     'InfobarSeekActions'],
-                                    {'info': self.showinfo,
-                                     'stop': self.leavePlayer,
-                                     'cancel': self.cancel,
-                                     'channelDown': self.previousitem,
-                                     'channelUp': self.nextitem,
-                                     'down': self.previousitem,
-                                     'up': self.nextitem,
-                                     'back': self.cancel},
-                                    -1)
+        self["actions"] = ActionMap(
+            ["MoviePlayerActions", "MovieSelectionActions",
+             "MediaPlayerActions", "EPGSelectActions", "OkCancelActions",
+             "InfobarActions", "DirectionActions", "InfobarSeekActions"],
+            {
+                "info": self.show_info,
+                "stop": self.leave,
+                "cancel": self.leave,
+                "back": self.leave,
+                "leavePlayer": self.leave,
+                "channelUp": self.next_station,
+                "channelDown": self.previous_station,
+                "up": self.next_station,
+                "down": self.previous_station,
+            }, -1)
+        self.onFirstExecBegin.append(self.play)
 
-        self.onFirstExecBegin.append(self.openTest)
-        self.onClose.append(self.cancel)
+    @property
+    def station(self):
+        return self.stations[self.index]
 
-    def nextitem(self):
-        currentindex = int(self.currentindex) + 1
-        if currentindex == self.itemscount:
-            currentindex = 0
-        self.currentindex = currentindex
-        i = self.currentindex
-        item = self.list[i][0]
-        self.name = item[0]
-        self.url = item[1]
-        self.openTest()
+    def play(self):
+        st = self.station
+        self.setTitle(st["name"])
+        self.session.nav.stopService()
+        self.session.nav.playService(service_ref(st["url"], st["name"]))
 
-    def previousitem(self):
-        currentindex = int(self.currentindex) - 1
-        if currentindex < 0:
-            currentindex = self.itemscount - 1
-        self.currentindex = currentindex
-        i = self.currentindex
-        item = self.list[i][0]
-        self.name = item[0]
-        self.url = item[1]
-        self.openTest()
+    def next_station(self):
+        self.index = (self.index + 1) % len(self.stations)
+        self.play()
+
+    def previous_station(self):
+        self.index = (self.index - 1) % len(self.stations)
+        self.play()
 
     def doEofInternal(self, playing):
-        Utils.MemClean()
+        # live radio stream dropped: try to reconnect
         if self.execing and playing:
-            self.openTest()
+            self.play()
 
-    def __evEOF(self):
-        self.end = True
-        Utils.MemClean()
-        self.openTest()
-
-    def openTest(self):
-        url = self.url.replace(
-            ":",
-            "%3a").replace(
-            '%0a',
-            '').replace(
-            '%0A',
-            '')
-        name = self.name.replace(":", "%3a")
-        ref = "4097:0:2:0:0:0:0:0:0:0:{0}:{1}".format(url, name)
-        sref = eServiceReference(ref)
-        self.sref = sref
-        self.sref.setName(name)
-        self.session.nav.stopService()
-        self.session.nav.playService(self.sref)
-
-    def showinfo(self):
+    def show_info(self):
+        st = self.station
+        lines = [st["name"], st["url"]]
         try:
-            sTitle = ""
-            sServiceref = ""
-            servicename, serviceurl = Utils.getserviceinfo(self.sref)
-            if servicename:
-                sTitle = servicename
-            if serviceurl:
-                sServiceref = serviceurl
-
-            currPlay = self.session.nav.getCurrentService()
-            info = currPlay.info()
-            sTagCodec = info.getInfoString(iServiceInformation.sTagCodec)
-            sTagVideoCodec = info.getInfoString(
-                iServiceInformation.sTagVideoCodec)
-            sTagAudioCodec = info.getInfoString(
-                iServiceInformation.sTagAudioCodec)
-
-            message = (
-                "stitle: " + str(sTitle) + "\n"
-                + "sServiceref: " + str(sServiceref) + "\n"
-                + "sTagCodec: " + str(sTagCodec) + "\n"
-                + "sTagVideoCodec: " + str(sTagVideoCodec) + "\n"
-                + "sTagAudioCodec: " + str(sTagAudioCodec)
-            )
-            self.mbox = self.session.open(
-                MessageBox, message, MessageBox.TYPE_INFO)
-        except BaseException:
+            info = self.session.nav.getCurrentService().info()
+            for label, key in (
+                    (_("Codec"), iServiceInformation.sTagCodec),
+                    (_("Audio codec"), iServiceInformation.sTagAudioCodec),
+                    (_("Title"), iServiceInformation.sTagTitle)):
+                value = info.getInfoString(key)
+                if value:
+                    lines.append("%s: %s" % (label, value))
+        except Exception:
             pass
-
-    def showVideoInfo(self):
-        if self.shown:
-            self.hideInfobar()
-        if self.infoCallback is not None:
-            self.infoCallback()
-        return
+        self.session.open(MessageBox, "\n".join(lines), MessageBox.TYPE_INFO)
 
     def showAfterSeek(self):
-        if isinstance(self, TvInfoBarShowHide):
-            self.doShow()
+        self.doShow()
 
-    def cancel(self):
-        if isfile('/tmp/hls.avi'):
-            remove('/tmp/hls.avi')
+    def leave(self):
         self.session.nav.stopService()
-        self.session.nav.playService(self.srefInit)
+        if self.srefInit:
+            self.session.nav.playService(self.srefInit)
         aspect_manager.restore_aspect()
         self.close()
 
-    def leavePlayer(self):
-        self.cancel()
 
-
-def convert_bouquet(service, name, url):
-    files = '/tmp/%s.m3u' % name
-    bouquet_type = 'tv'
-    if "radio" in name.lower():
-        bouquet_type = "radio"
-    name_file = sub(r'[<>:"/\\|?*, ]', '_', str(name))
-    name_file = sub(r'\d+:\d+:[\d.]+', '_', name_file)
-    name_file = sub(r'_+', '_', name_file)
-    with open(plugin_path + '/Favorite.txt', 'w') as r:
-        r.write(str(name_file) + '###' + str(url))
-    bouquet_name = 'userbouquet.lululla_%s.%s' % (
-        name_file.lower(), bouquet_type.lower())
-    print("Converting Bouquet %s" % name_file)
-    path1 = '/etc/enigma2/' + str(bouquet_name)
-    path2 = '/etc/enigma2/bouquets.' + str(bouquet_type.lower())
-    ch = 0
-    if exists(files) and stat(files).st_size > 0:
-        try:
-            tplst = []
-            tplst.append(
-                '#NAME %s (%s)' %
-                (name_file.capitalize(),
-                 bouquet_type.upper()))
-            tplst.append(
-                '#SERVICE 1:64:0:0:0:0:0:0:0:0::%s CHANNELS' %
-                name_file)
-            tplst.append('#DESCRIPTION --- %s ---' % name_file)
-            namel = ''
-            svz = ''
-            dct = ''
-            with open(files, 'r') as f:
-                for line in f:
-                    line = str(line)
-                    if line.startswith("#EXTINF"):
-                        namel = '%s' % line.split(',')[-1]
-                        dsna = ('#DESCRIPTION %s' % namel).splitlines()
-                        dct = ''.join(dsna)
-
-                    elif line.startswith('http'):
-                        line = line.strip('\n\r')  # + str(app)
-                        tag = '1'
-                        if bouquet_type.upper() == 'RADIO':
-                            tag = '2'
-
-                        svca = ('#SERVICE %s:0:%s:0:0:0:0:0:0:0:%s' %
-                                (service, tag, line.replace(':', '%3a')))
-                        svz = (svca + ':' + namel).splitlines()
-                        svz = ''.join(svz)
-
-                    if svz not in tplst:
-                        tplst.append(svz)
-                        tplst.append(dct)
-                        ch += 1
-
-            with open(path1, 'w+') as f:
-                f_content = f.read()
-                for item in tplst:
-                    if item not in f_content:
-                        f.write("%s\n" % item)
-
-            in_bouquets = False
-            with open('/etc/enigma2/bouquets.%s' % bouquet_type.lower(), 'r') as f:
-                for line in f:
-                    if bouquet_name in line:
-                        in_bouquets = True
-            if not in_bouquets:
-                with open(path2, 'a+') as f:
-                    bouquetTvString = '#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "' + \
-                        str(bouquet_name) + '" ORDER BY bouquet\n'
-                    f.write(bouquetTvString)
-            Utils.ReloadBouquets()
-        except Exception as error:
-            print('error as:', error)
-    return ch
-
-
+# ---------------------------------------------------------------------------
+# plugin entry points
+# ---------------------------------------------------------------------------
 def main(session, **kwargs):
-    session.open(m3uiptv1)
+    session.open(RadioGitMain)
 
 
-def Plugins(path, **kwargs):
+def Plugins(**kwargs):
     from Plugins.Plugin import PluginDescriptor
-    global plugin_path
-    plugin_path = path
     return [
         PluginDescriptor(
             name="RadioGit",
-            description="RadioGit plugin",
-            where=[PluginDescriptor.WHERE_EXTENSIONSMENU],
-            fnc=main
-        ),
+            description=DESC_PLUGIN,
+            where=PluginDescriptor.WHERE_PLUGINMENU,
+            icon="plugin.png",
+            fnc=main),
         PluginDescriptor(
             name="RadioGit",
-            description="RadioGit plugin",
-            where=[PluginDescriptor.WHERE_PLUGINMENU],
-            fnc=main,
-            icon="plugin.png"
-        )
+            description=DESC_PLUGIN,
+            where=PluginDescriptor.WHERE_EXTENSIONSMENU,
+            fnc=main),
     ]
