@@ -16,59 +16,59 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
-
 msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
+msgstr "• 按流派和国家/地区浏览数千个广播播放列表"
 
 msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
+msgstr "• 将播放列表导出到收藏夹列表"
 
 msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
+msgstr "• HD / FHD / WQHD / UHD 的混合皮肤"
 
 msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
+msgstr "• 使用 CH+/CH- 播放电台、下一个/上一个"
 
 msgid " • Search inside any folder or playlist"
-msgstr ""
+msgstr "• 在任何文件夹或播放列表中搜索"
+
+msgid " CH+/CH- or ▲/▼ = next/previous station"
+msgstr "CH+/CH- 或 ▲/▼ = 下一个/上一个电台"
+
+msgid " EXIT = back   RED = quit"
+msgstr "EXIT = 返回 红色 = 退出"
+
+msgid " INFO = stream details   STOP/EXIT = back"
+msgstr "INFO = 流详细信息 STOP/EXIT = 返回"
+
+msgid " OK = open folder / playlist, play station"
+msgstr "确定 = 打开文件夹/播放列表、播放电台"
+
+msgid " YELLOW = export bouquet   BLUE = search"
+msgstr "黄色 = 出口花束 蓝色 = 搜索"
 
 msgid "%d results for '%s' (EXIT = all)"
-msgstr ""
+msgstr "“%s”有 %d 个结果（EXIT = 全部）"
 
 msgid "Audio codec"
-msgstr ""
+msgstr "音频编解码器"
 
 msgid "Bouquet created with %d stations"
-msgstr ""
+msgstr "使用 %d 个电台创建的花束"
 
 msgid "Close"
-msgstr ""
+msgstr "关闭"
 
 msgid "Codec"
-msgstr ""
+msgstr "编解码器"
 
 msgid "Created by: Lululla"
-msgstr ""
+msgstr "创建者： 露露拉"
 
 msgid "Do you like RadioGit? Buy me a coffee"
-msgstr ""
+msgstr "你喜欢 RadioGit 吗？给我买杯咖啡"
 
 msgid "Enjoy your music!"
-msgstr ""
+msgstr "享受你的音乐！"
 
 msgid "Exit"
 msgstr "出口"
@@ -77,104 +77,104 @@ msgid ""
 "Export '%s' to a favourites bouquet?\n"
 "\n"
 "It may take some time depending on the number of stations."
-msgstr ""
+msgstr "将“%s”导出到收藏夹花束？\n\n根据车站数量，可能需要一些时间。"
 
 msgid "Export bouquet"
-msgstr ""
+msgstr "出口花束"
 
 msgid "Export failed"
-msgstr ""
+msgstr "导出失败"
 
 msgid "Features:"
-msgstr ""
+msgstr "特征："
 
 msgid ""
 "Folder: %s\n"
 "\n"
 "OK = open"
-msgstr ""
+msgstr "文件夹：%s\n\n确定=打开"
 
 msgid "Genre: %s"
-msgstr ""
+msgstr "类型：%s"
 
 msgid "GitHub request limit reached, try again in an hour"
-msgstr ""
+msgstr "GitHub 请求达到限制，一小时后重试"
 
 msgid "Info"
-msgstr ""
+msgstr "信息"
 
 msgid "Item %d / %d"
-msgstr ""
+msgstr "项目 %d / %d"
 
 msgid "Keys in the browser:"
-msgstr ""
+msgstr "浏览器中的按键："
 
 msgid "Keys in the player:"
-msgstr ""
+msgstr "播放器中的按键："
 
 msgid "Loading data... Please wait"
-msgstr ""
+msgstr "正在加载数据...请稍候"
 
 msgid "Loading folder..."
-msgstr ""
+msgstr "正在加载文件夹..."
 
 msgid "Loading folders..."
-msgstr ""
+msgstr "正在加载文件夹..."
 
 msgid "Loading playlist..."
-msgstr ""
+msgstr "正在加载播放列表..."
 
 msgid "Network error, try again later"
-msgstr ""
+msgstr "网络错误，请稍后重试"
 
 msgid "Network error: %s"
-msgstr ""
+msgstr "网络错误：%s"
 
 msgid "No data available"
-msgstr ""
+msgstr "无可用数据"
 
 msgid "No results"
-msgstr ""
+msgstr "没有结果"
 
 msgid "No results for '%s'"
-msgstr ""
+msgstr "没有找到“%s”的结果"
 
 msgid "No stations found in this playlist"
-msgstr ""
+msgstr "此播放列表中未找到电台"
 
 msgid ""
 "Playlist: %s\n"
 "\n"
 "OK = open\n"
 "YELLOW = export bouquet"
-msgstr ""
+msgstr "播放列表：%s\n\n确定=打开\n黄色=出口花束"
 
 msgid "Playlists: github.com/%s"
-msgstr ""
+msgstr "播放列表：github.com/%s"
 
 msgid "RadioGit Info"
-msgstr ""
+msgstr "RadioGit 信息"
 
 msgid "Scroll"
-msgstr ""
+msgstr "滚动"
 
 msgid "Search"
 msgstr "搜索"
 
 msgid "Search in this list..."
-msgstr ""
+msgstr "在此列表中搜索..."
 
 msgid "Server error %s"
-msgstr ""
+msgstr "服务器错误 %s"
 
 msgid "Station %d / %d"
-msgstr ""
+msgstr "车站 %d / %d"
 
 msgid "This folder is empty"
-msgstr ""
+msgstr "该文件夹是空的"
 
 msgid "Title"
-msgstr ""
+msgstr "标题"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
-msgstr ""
+msgstr "欢迎使用 LULULLA 开发的 RADIOGIT 插件"

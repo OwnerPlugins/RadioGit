@@ -18,58 +18,58 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
+msgstr "• Переглядайте тисячі радіосписків відтворення за жанром і країною"
 
 msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
+msgstr "• Експортуйте список відтворення до букету обраних"
 
 msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
+msgstr "• Гібридна оболонка для HD/FHD/WQHD/UHD"
 
 msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
+msgstr "• Play stations, наступний/попередній з CH+/CH-"
 
 msgid " • Search inside any folder or playlist"
-msgstr ""
+msgstr "• Пошук у будь-якій папці чи списку відтворення"
 
 msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
+msgstr "CH+/CH- або ▲/▼ = наступна/попередня станція"
 
 msgid " EXIT = back   RED = quit"
-msgstr ""
+msgstr "ВИХІД = назад ЧЕРВОНИЙ = вихід"
 
 msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
+msgstr "INFO = деталі потоку STOP/EXIT = назад"
 
 msgid " OK = open folder / playlist, play station"
-msgstr ""
+msgstr "OK = відкрити папку/список відтворення, play station"
 
 msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
+msgstr "ЖОВТИЙ = експорт букета СИНІЙ = пошук"
 
 msgid "%d results for '%s' (EXIT = all)"
-msgstr ""
+msgstr "%d результатів для \"%s\" (ВИХІД = усі)"
 
 msgid "Audio codec"
-msgstr ""
+msgstr "Аудіокодек"
 
 msgid "Bouquet created with %d stations"
-msgstr ""
+msgstr "Букет створено з %d станцій"
 
 msgid "Close"
-msgstr ""
+msgstr "Закрити"
 
 msgid "Codec"
-msgstr ""
+msgstr "Кодек"
 
 msgid "Created by: Lululla"
-msgstr ""
+msgstr "Автор: Lululla"
 
 msgid "Do you like RadioGit? Buy me a coffee"
-msgstr ""
+msgstr "Вам подобається RadioGit? Купи мені кави"
 
 msgid "Enjoy your music!"
-msgstr ""
+msgstr "Насолоджуйтесь музикою!"
 
 msgid "Exit"
 msgstr "Вихід"
@@ -78,104 +78,104 @@ msgid ""
 "Export '%s' to a favourites bouquet?\n"
 "\n"
 "It may take some time depending on the number of stations."
-msgstr ""
+msgstr "Експортувати «%s» до букету вибраних?\n\nЦе може зайняти деякий час залежно від кількості станцій."
 
 msgid "Export bouquet"
-msgstr ""
+msgstr "Експортний букет"
 
 msgid "Export failed"
-msgstr ""
+msgstr "Помилка експорту"
 
 msgid "Features:"
-msgstr ""
+msgstr "особливості:"
 
 msgid ""
 "Folder: %s\n"
 "\n"
 "OK = open"
-msgstr ""
+msgstr "Папка: %s\n\nOK = відкрито"
 
 msgid "Genre: %s"
-msgstr ""
+msgstr "Жанр: %s"
 
 msgid "GitHub request limit reached, try again in an hour"
-msgstr ""
+msgstr "Досягнуто ліміту запитів GitHub, повторіть спробу через годину"
 
 msgid "Info"
-msgstr ""
+msgstr "Інформація"
 
 msgid "Item %d / %d"
-msgstr ""
+msgstr "Елемент %d / %d"
 
 msgid "Keys in the browser:"
-msgstr ""
+msgstr "Клавіші в браузері:"
 
 msgid "Keys in the player:"
-msgstr ""
+msgstr "Клавіші в плеєрі:"
 
 msgid "Loading data... Please wait"
-msgstr ""
+msgstr "Завантаження даних... Зачекайте"
 
 msgid "Loading folder..."
-msgstr ""
+msgstr "Завантаження папки..."
 
 msgid "Loading folders..."
-msgstr ""
+msgstr "Завантаження папок..."
 
 msgid "Loading playlist..."
-msgstr ""
+msgstr "Завантаження списку відтворення..."
 
 msgid "Network error, try again later"
-msgstr ""
+msgstr "Помилка мережі, спробуйте пізніше"
 
 msgid "Network error: %s"
-msgstr ""
+msgstr "Помилка мережі: %s"
 
 msgid "No data available"
-msgstr ""
+msgstr "Немає даних"
 
 msgid "No results"
-msgstr ""
+msgstr "Результатів немає"
 
 msgid "No results for '%s'"
-msgstr ""
+msgstr "Немає результатів для \"%s\""
 
 msgid "No stations found in this playlist"
-msgstr ""
+msgstr "У цьому списку відтворення не знайдено станцій"
 
 msgid ""
 "Playlist: %s\n"
 "\n"
 "OK = open\n"
 "YELLOW = export bouquet"
-msgstr ""
+msgstr "Список відтворення: %s\n\nOK = відкрито\nЖОВТИЙ = експортний букет"
 
 msgid "Playlists: github.com/%s"
-msgstr ""
+msgstr "Списки відтворення: github.com/%s"
 
 msgid "RadioGit Info"
-msgstr ""
+msgstr "Інформація про RadioGit"
 
 msgid "Scroll"
-msgstr ""
+msgstr "Прокрутка"
 
 msgid "Search"
 msgstr "Пошук"
 
 msgid "Search in this list..."
-msgstr ""
+msgstr "Пошук у цьому списку..."
 
 msgid "Server error %s"
-msgstr ""
+msgstr "Помилка сервера %s"
 
 msgid "Station %d / %d"
-msgstr ""
+msgstr "Станція %d / %d"
 
 msgid "This folder is empty"
-msgstr ""
+msgstr "Ця папка порожня"
 
 msgid "Title"
-msgstr ""
+msgstr "Назва"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
-msgstr ""
+msgstr "ЛАСКАВО ПРОСИМО В ПЛАГІН RADIOGIT ВІД LULULLA"
