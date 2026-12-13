@@ -1,168 +1,29 @@
 # RadioGit translations
-# Copyright (C) 2026 Lululla Team
+# Copyright (C) 2025 Lululla Team
+# This file is distributed under the same license as the Lululla package.
+# [lululla] <ekekaz@gmail.com>, 2025.
 #
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
 
-msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
-
-msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
-
-msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
-
-msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
-
-msgid " • Search inside any folder or playlist"
-msgstr ""
-
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
-
-msgid "%d results for '%s' (EXIT = all)"
-msgstr ""
-
-msgid "Audio codec"
-msgstr ""
-
-msgid "Bouquet created with %d stations"
-msgstr ""
-
-msgid "Close"
-msgstr ""
-
-msgid "Codec"
-msgstr ""
-
-msgid "Created by: Lululla"
-msgstr ""
-
-msgid "Do you like RadioGit? Buy me a coffee"
-msgstr ""
-
-msgid "Enjoy your music!"
+msgid "Download Error"
 msgstr ""
 
 msgid "Exit"
 msgstr ""
 
-msgid "Export '%s' to a favourites bouquet?\n\nIt may take some time depending on the number of stations."
+msgid "Export TV"
 msgstr ""
 
-msgid "Export bouquet"
+msgid "Filter this category..."
 msgstr ""
 
-msgid "Export failed"
+msgid "No channels found in search!!!"
 msgstr ""
 
-msgid "Features:"
-msgstr ""
-
-msgid "Folder: %s\n\nOK = open"
-msgstr ""
-
-msgid "Genre: %s"
-msgstr ""
-
-msgid "GitHub request limit reached, try again in an hour"
-msgstr ""
-
-msgid "Info"
-msgstr ""
-
-msgid "Item %d / %d"
-msgstr ""
-
-msgid "Keys in the browser:"
-msgstr ""
-
-msgid "Keys in the player:"
-msgstr ""
-
-msgid "Loading data... Please wait"
-msgstr ""
-
-msgid "Loading folder..."
-msgstr ""
-
-msgid "Loading folders..."
-msgstr ""
-
-msgid "Loading playlist..."
-msgstr ""
-
-msgid "Network error, try again later"
-msgstr ""
-
-msgid "Network error: %s"
-msgstr ""
-
-msgid "No data available"
-msgstr ""
-
-msgid "No results"
-msgstr ""
-
-msgid "No results for '%s'"
-msgstr ""
-
-msgid "No stations found in this playlist"
-msgstr ""
-
-msgid "Playlist: %s\n\nOK = open\nYELLOW = export bouquet"
-msgstr ""
-
-msgid "Playlists: github.com/%s"
-msgstr ""
-
-msgid "RadioGit Info"
-msgstr ""
-
-msgid "Scroll"
+msgid "Radio N°%s"
 msgstr ""
 
 msgid "Search"
 msgstr ""
 
-msgid "Search in this list..."
+msgid "Select"
 msgstr ""
-
-msgid "Server error %s"
-msgstr ""
-
-msgid "Station %d / %d"
-msgstr ""
-
-msgid "This folder is empty"
-msgstr ""
-
-msgid "Title"
-msgstr ""
-
-msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
-msgstr ""
-
