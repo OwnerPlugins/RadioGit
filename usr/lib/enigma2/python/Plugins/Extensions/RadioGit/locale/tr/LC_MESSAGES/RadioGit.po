@@ -17,59 +17,59 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
-
 msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
+msgstr "• Türe ve ülkeye göre binlerce radyo çalma listesine göz atın"
 
 msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
+msgstr "• Bir çalma listesini favoriler buketine aktarın"
 
 msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
+msgstr "• HD / FHD / WQHD / UHD için hibrit dış görünüm"
 
 msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
+msgstr "• CH+/CH- ile sonraki/önceki oynatma istasyonları"
 
 msgid " • Search inside any folder or playlist"
-msgstr ""
+msgstr "• Herhangi bir klasör veya çalma listesinde arama yapın"
+
+msgid " CH+/CH- or ▲/▼ = next/previous station"
+msgstr "CH+/CH- veya ▲/▼ = sonraki/önceki istasyon"
+
+msgid " EXIT = back   RED = quit"
+msgstr "ÇIKIŞ = geri KIRMIZI = çık"
+
+msgid " INFO = stream details   STOP/EXIT = back"
+msgstr "INFO = akış ayrıntıları STOP/EXIT = geri"
+
+msgid " OK = open folder / playlist, play station"
+msgstr "Tamam = klasörü / çalma listesini aç, play station"
+
+msgid " YELLOW = export bouquet   BLUE = search"
+msgstr "SARI = buketi dışa aktar MAVİ = arama"
 
 msgid "%d results for '%s' (EXIT = all)"
-msgstr ""
+msgstr "'%s' için %d sonuç (EXIT = tümü)"
 
 msgid "Audio codec"
-msgstr ""
+msgstr "Ses codec'i"
 
 msgid "Bouquet created with %d stations"
-msgstr ""
+msgstr "%d istasyonla oluşturulan buket"
 
 msgid "Close"
-msgstr ""
+msgstr "Kapalı"
 
 msgid "Codec"
-msgstr ""
+msgstr "Kodlayıcı"
 
 msgid "Created by: Lululla"
-msgstr ""
+msgstr "Makaleyi oluşturan: Lululla"
 
 msgid "Do you like RadioGit? Buy me a coffee"
-msgstr ""
+msgstr "RadioGit'i seviyor musunuz? Bana bir kahve al"
 
 msgid "Enjoy your music!"
-msgstr ""
+msgstr "Müziğinizin tadını çıkarın!"
 
 msgid "Exit"
 msgstr "Çıkış"
@@ -78,104 +78,104 @@ msgid ""
 "Export '%s' to a favourites bouquet?\n"
 "\n"
 "It may take some time depending on the number of stations."
-msgstr ""
+msgstr "'%s' favori buketine aktarılsın mı?\n\nİstasyon sayısına bağlı olarak biraz zaman alabilir."
 
 msgid "Export bouquet"
-msgstr ""
+msgstr "Buket ihracat"
 
 msgid "Export failed"
-msgstr ""
+msgstr "Dışa aktarma başarısız oldu"
 
 msgid "Features:"
-msgstr ""
+msgstr "Özellikler:"
 
 msgid ""
 "Folder: %s\n"
 "\n"
 "OK = open"
-msgstr ""
+msgstr "Klasör: %s\n\ntamam = aç"
 
 msgid "Genre: %s"
-msgstr ""
+msgstr "Tür: %s"
 
 msgid "GitHub request limit reached, try again in an hour"
-msgstr ""
+msgstr "GitHub istek sınırına ulaşıldı, bir saat sonra tekrar deneyin"
 
 msgid "Info"
-msgstr ""
+msgstr "Bilgi"
 
 msgid "Item %d / %d"
-msgstr ""
+msgstr "Öğe %d / %d"
 
 msgid "Keys in the browser:"
-msgstr ""
+msgstr "Tarayıcıdaki tuşlar:"
 
 msgid "Keys in the player:"
-msgstr ""
+msgstr "Oynatıcıdaki tuşlar:"
 
 msgid "Loading data... Please wait"
-msgstr ""
+msgstr "Veri yükleniyor... Lütfen bekleyin"
 
 msgid "Loading folder..."
-msgstr ""
+msgstr "Klasör yükleniyor..."
 
 msgid "Loading folders..."
-msgstr ""
+msgstr "Klasörler yükleniyor..."
 
 msgid "Loading playlist..."
-msgstr ""
+msgstr "Oynatma listesi yükleniyor..."
 
 msgid "Network error, try again later"
-msgstr ""
+msgstr "Ağ hatası, daha sonra tekrar deneyin"
 
 msgid "Network error: %s"
-msgstr ""
+msgstr "Ağ hatası: %s"
 
 msgid "No data available"
-msgstr ""
+msgstr "Veri yok"
 
 msgid "No results"
-msgstr ""
+msgstr "Sonuç yok"
 
 msgid "No results for '%s'"
-msgstr ""
+msgstr "'%s' için sonuç yok"
 
 msgid "No stations found in this playlist"
-msgstr ""
+msgstr "Bu oynatma listesinde istasyon bulunamadı"
 
 msgid ""
 "Playlist: %s\n"
 "\n"
 "OK = open\n"
 "YELLOW = export bouquet"
-msgstr ""
+msgstr "Oynatma listesi: %s\n\ntamam = aç\nSARI = ihracat buketi"
 
 msgid "Playlists: github.com/%s"
-msgstr ""
+msgstr "Çalma listeleri: github.com/%s"
 
 msgid "RadioGit Info"
-msgstr ""
+msgstr "RadyoGit Bilgisi"
 
 msgid "Scroll"
-msgstr ""
+msgstr "Taslak"
 
 msgid "Search"
 msgstr "Aramak"
 
 msgid "Search in this list..."
-msgstr ""
+msgstr "Bu listede ara..."
 
 msgid "Server error %s"
-msgstr ""
+msgstr "Sunucu hatası %s"
 
 msgid "Station %d / %d"
-msgstr ""
+msgstr "İstasyon %d / %d"
 
 msgid "This folder is empty"
-msgstr ""
+msgstr "Bu klasör boş"
 
 msgid "Title"
-msgstr ""
+msgstr "Başlık"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
-msgstr ""
+msgstr "LULULA'DAN RADIOGIT PLUGIN'E HOŞGELDİNİZ"

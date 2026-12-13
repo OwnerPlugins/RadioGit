@@ -17,59 +17,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
-
-msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
-
-msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
-
-msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
-
-msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
-
-msgid " • Search inside any folder or playlist"
-msgstr ""
-
 msgid "%d results for '%s' (EXIT = all)"
-msgstr ""
+msgstr "'%s'에 대한 %d개의 결과(종료 = 모두)"
 
 msgid "Audio codec"
-msgstr ""
+msgstr "오디오 코덱"
 
 msgid "Bouquet created with %d stations"
-msgstr ""
+msgstr "%d개의 스테이션으로 꽃다발이 생성되었습니다."
+
+msgid "CH+/CH- or ▲/▼ = next/previous station"
+msgstr "CH+/CH- 또는 ▲/▼ = 다음/이전 방송국"
 
 msgid "Close"
-msgstr ""
+msgstr "닫다"
 
 msgid "Codec"
-msgstr ""
+msgstr "코덱"
 
 msgid "Created by: Lululla"
-msgstr ""
+msgstr "제작자: Lululla"
 
 msgid "Do you like RadioGit? Buy me a coffee"
-msgstr ""
+msgstr "RadioGit 앱이 마음에 드시나요? 나에게 커피를 사다"
+
+msgid "EXIT = back   RED = quit"
+msgstr "EXIT = 뒤로 RED = 종료"
 
 msgid "Enjoy your music!"
-msgstr ""
+msgstr "음악을 즐겨보세요!"
 
 msgid "Exit"
 msgstr "출구"
@@ -78,104 +54,128 @@ msgid ""
 "Export '%s' to a favourites bouquet?\n"
 "\n"
 "It may take some time depending on the number of stations."
-msgstr ""
+msgstr "'%s'을(를) 즐겨찾기 꽃다발로 내보내시겠습니까?\n\n역 수에 따라 다소 시간이 걸릴 수 있습니다."
 
 msgid "Export bouquet"
-msgstr ""
+msgstr "부케 수출"
 
 msgid "Export failed"
-msgstr ""
+msgstr "내보내기 실패"
 
 msgid "Features:"
-msgstr ""
+msgstr "특징:"
 
 msgid ""
 "Folder: %s\n"
 "\n"
 "OK = open"
-msgstr ""
+msgstr "폴더: %s\n\n알았어 = 열림"
 
 msgid "Genre: %s"
-msgstr ""
+msgstr "장르: %s"
 
 msgid "GitHub request limit reached, try again in an hour"
-msgstr ""
+msgstr "GitHub 요청 한도에 도달했습니다. 한 시간 후에 다시 시도하세요."
+
+msgid "INFO = stream details   STOP/EXIT = back"
+msgstr "INFO = 스트림 세부정보 STOP/EXIT = 뒤로"
 
 msgid "Info"
-msgstr ""
+msgstr "정보"
 
 msgid "Item %d / %d"
-msgstr ""
+msgstr "항목 %d/%d"
 
 msgid "Keys in the browser:"
-msgstr ""
+msgstr "브라우저의 키:"
 
 msgid "Keys in the player:"
-msgstr ""
+msgstr "플레이어의 키:"
 
 msgid "Loading data... Please wait"
-msgstr ""
+msgstr "데이터 로드 중... 잠시 기다려 주세요."
 
 msgid "Loading folder..."
-msgstr ""
+msgstr "폴더 로드 중..."
 
 msgid "Loading folders..."
-msgstr ""
+msgstr "폴더 로드 중..."
 
 msgid "Loading playlist..."
-msgstr ""
+msgstr "재생목록 로드 중..."
 
 msgid "Network error, try again later"
-msgstr ""
+msgstr "네트워크 오류입니다. 나중에 다시 시도해 주세요."
 
 msgid "Network error: %s"
-msgstr ""
+msgstr "네트워크 오류: %s"
 
 msgid "No data available"
-msgstr ""
+msgstr "사용 가능한 데이터가 없습니다."
 
 msgid "No results"
-msgstr ""
+msgstr "결과 없음"
 
 msgid "No results for '%s'"
-msgstr ""
+msgstr "'%s'에 대한 결과가 없습니다."
 
 msgid "No stations found in this playlist"
-msgstr ""
+msgstr "이 재생목록에는 채널이 없습니다."
+
+msgid "OK = open folder / playlist, play station"
+msgstr "OK = 폴더 열기/재생 목록, 플레이 스테이션"
 
 msgid ""
 "Playlist: %s\n"
 "\n"
 "OK = open\n"
 "YELLOW = export bouquet"
-msgstr ""
+msgstr "재생목록: %s\n\n알았어 = 열림\n노란색 = 꽃다발 수출"
 
 msgid "Playlists: github.com/%s"
-msgstr ""
+msgstr "재생목록: github.com/%s"
 
 msgid "RadioGit Info"
-msgstr ""
+msgstr "RadioGit 정보"
 
 msgid "Scroll"
-msgstr ""
+msgstr "스크롤"
 
 msgid "Search"
 msgstr "찾다"
 
 msgid "Search in this list..."
-msgstr ""
+msgstr "이 목록에서 검색..."
 
 msgid "Server error %s"
-msgstr ""
+msgstr "서버 오류 %s"
 
 msgid "Station %d / %d"
-msgstr ""
+msgstr "스테이션 %d / %d"
 
 msgid "This folder is empty"
-msgstr ""
+msgstr "이 폴더는 비어 있습니다."
 
 msgid "Title"
-msgstr ""
+msgstr "제목"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
-msgstr ""
+msgstr "LULULLA의 RADIOGIT 플러그인에 오신 것을 환영합니다."
+
+msgid "YELLOW = export bouquet   BLUE = search"
+msgstr "노란색 = 꽃다발 내보내기 파란색 = 검색"
+
+msgid "• Browse thousands of radio playlists by genre and country"
+msgstr "• 장르와 국가별로 수천 개의 라디오 재생목록을 찾아보세요."
+
+msgid "• Export a playlist to a favourites bouquet"
+msgstr "• 즐겨찾는 부케로 재생목록 내보내기"
+
+msgid "• Hybrid skin for HD / FHD / WQHD / UHD"
+msgstr "• HD / FHD / WQHD / UHD용 하이브리드 스킨"
+
+msgid "• Play stations, next/previous with CH+/CH-"
+msgstr "• 플레이 스테이션, 다음/이전(CH+/CH- 포함)"
+
+msgid "• Search inside any folder or playlist"
+msgstr "• 폴더나 재생목록 내부 검색"

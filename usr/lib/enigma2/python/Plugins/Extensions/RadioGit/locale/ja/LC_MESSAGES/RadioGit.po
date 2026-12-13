@@ -17,59 +17,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
-
-msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
-
-msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
-
-msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
-
-msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
-
-msgid " • Search inside any folder or playlist"
-msgstr ""
-
 msgid "%d results for '%s' (EXIT = all)"
-msgstr ""
+msgstr "'%s' の %d 件の結果 (EXIT = すべて)"
 
 msgid "Audio codec"
-msgstr ""
+msgstr "オーディオコーデック"
 
 msgid "Bouquet created with %d stations"
-msgstr ""
+msgstr "%d ステーションで花束が作成されました"
+
+msgid "CH+/CH- or ▲/▼ = next/previous station"
+msgstr "CH+/CH- または ▲/▼ = 次の/前の局"
 
 msgid "Close"
-msgstr ""
+msgstr "近い"
 
 msgid "Codec"
-msgstr ""
+msgstr "コーデック"
 
 msgid "Created by: Lululla"
-msgstr ""
+msgstr "作成者: ルルラ"
 
 msgid "Do you like RadioGit? Buy me a coffee"
-msgstr ""
+msgstr "RadioGitは好きですか?コーヒーを買ってきて"
+
+msgid "EXIT = back   RED = quit"
+msgstr "EXIT = 戻る 赤 = 終了"
 
 msgid "Enjoy your music!"
-msgstr ""
+msgstr "音楽を楽しんでください！"
 
 msgid "Exit"
 msgstr "出口"
@@ -78,104 +54,128 @@ msgid ""
 "Export '%s' to a favourites bouquet?\n"
 "\n"
 "It may take some time depending on the number of stations."
-msgstr ""
+msgstr "「%s」をお気に入りのブーケにエクスポートしますか?\n\n駅数によってはお時間がかかる場合がございます。"
 
 msgid "Export bouquet"
-msgstr ""
+msgstr "花束を輸出する"
 
 msgid "Export failed"
-msgstr ""
+msgstr "エクスポートに失敗しました"
 
 msgid "Features:"
-msgstr ""
+msgstr "特徴："
 
 msgid ""
 "Folder: %s\n"
 "\n"
 "OK = open"
-msgstr ""
+msgstr "フォルダ: %s\n\nOK = 開く"
 
 msgid "Genre: %s"
-msgstr ""
+msgstr "ジャンル: %s"
 
 msgid "GitHub request limit reached, try again in an hour"
-msgstr ""
+msgstr "GitHub リクエストの制限に達しました。1 時間後にもう一度お試しください"
+
+msgid "INFO = stream details   STOP/EXIT = back"
+msgstr "INFO = ストリームの詳細 STOP/EXIT = 戻る"
 
 msgid "Info"
-msgstr ""
+msgstr "情報"
 
 msgid "Item %d / %d"
-msgstr ""
+msgstr "アイテム %d / %d"
 
 msgid "Keys in the browser:"
-msgstr ""
+msgstr "ブラウザのキー:"
 
 msgid "Keys in the player:"
-msgstr ""
+msgstr "プレーヤーのキー:"
 
 msgid "Loading data... Please wait"
-msgstr ""
+msgstr "データをロードしています...お待ちください"
 
 msgid "Loading folder..."
-msgstr ""
+msgstr "フォルダーを読み込んでいます..."
 
 msgid "Loading folders..."
-msgstr ""
+msgstr "フォルダーを読み込んでいます..."
 
 msgid "Loading playlist..."
-msgstr ""
+msgstr "プレイリストを読み込んでいます..."
 
 msgid "Network error, try again later"
-msgstr ""
+msgstr "ネットワークエラー。後でもう一度お試しください"
 
 msgid "Network error: %s"
-msgstr ""
+msgstr "ネットワークエラー: %s"
 
 msgid "No data available"
-msgstr ""
+msgstr "利用可能なデータがありません"
 
 msgid "No results"
-msgstr ""
+msgstr "結果はありません"
 
 msgid "No results for '%s'"
-msgstr ""
+msgstr "「%s」の結果はありません"
 
 msgid "No stations found in this playlist"
-msgstr ""
+msgstr "このプレイリストにはステーションが見つかりませんでした"
+
+msgid "OK = open folder / playlist, play station"
+msgstr "OK = フォルダー/プレイリスト、プレイステーションを開く"
 
 msgid ""
 "Playlist: %s\n"
 "\n"
 "OK = open\n"
 "YELLOW = export bouquet"
-msgstr ""
+msgstr "プレイリスト: %s\n\nOK = 開く\n黄色 = 輸出用花束"
 
 msgid "Playlists: github.com/%s"
-msgstr ""
+msgstr "プレイリスト: github.com/%s"
 
 msgid "RadioGit Info"
-msgstr ""
+msgstr "RadioGit 情報"
 
 msgid "Scroll"
-msgstr ""
+msgstr "スクロール"
 
 msgid "Search"
 msgstr "検索"
 
 msgid "Search in this list..."
-msgstr ""
+msgstr "このリストから検索..."
 
 msgid "Server error %s"
-msgstr ""
+msgstr "サーバーエラー %s"
 
 msgid "Station %d / %d"
-msgstr ""
+msgstr "ステーション %d / %d"
 
 msgid "This folder is empty"
-msgstr ""
+msgstr "このフォルダは空です"
 
 msgid "Title"
-msgstr ""
+msgstr "タイトル"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
-msgstr ""
+msgstr "Lulula の Radiogit プラグインへようこそ"
+
+msgid "YELLOW = export bouquet   BLUE = search"
+msgstr "黄色 = 花束をエクスポート 青 = 検索"
+
+msgid "• Browse thousands of radio playlists by genre and country"
+msgstr "• ジャンルや国ごとに何千ものラジオプレイリストを閲覧"
+
+msgid "• Export a playlist to a favourites bouquet"
+msgstr "• プレイリストをお気に入りのブーケにエクスポートする"
+
+msgid "• Hybrid skin for HD / FHD / WQHD / UHD"
+msgstr "• HD / FHD / WQHD / UHD のハイブリッドスキン"
+
+msgid "• Play stations, next/previous with CH+/CH-"
+msgstr "• プレイステーション、CH+/CH- で次/前"
+
+msgid "• Search inside any folder or playlist"
+msgstr "• フォルダーまたはプレイリスト内を検索"

@@ -17,36 +17,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
-
-msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
-
-msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
-
-msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
-
-msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
-
-msgid " • Search inside any folder or playlist"
-msgstr ""
-
 msgid "%d results for '%s' (EXIT = all)"
 msgstr ""
 
@@ -54,6 +24,9 @@ msgid "Audio codec"
 msgstr ""
 
 msgid "Bouquet created with %d stations"
+msgstr ""
+
+msgid "CH+/CH- or ▲/▼ = next/previous station"
 msgstr ""
 
 msgid "Close"
@@ -67,6 +40,9 @@ msgstr ""
 
 msgid "Do you like RadioGit? Buy me a coffee"
 msgstr ""
+
+msgid "EXIT = back   RED = quit"
+msgstr "EXIT = back RED = quit"
 
 msgid "Enjoy your music!"
 msgstr ""
@@ -100,6 +76,9 @@ msgstr ""
 
 msgid "GitHub request limit reached, try again in an hour"
 msgstr ""
+
+msgid "INFO = stream details   STOP/EXIT = back"
+msgstr "INFO = stream details STOP/EXIT = back"
 
 msgid "Info"
 msgstr ""
@@ -143,6 +122,9 @@ msgstr ""
 msgid "No stations found in this playlist"
 msgstr ""
 
+msgid "OK = open folder / playlist, play station"
+msgstr ""
+
 msgid ""
 "Playlist: %s\n"
 "\n"
@@ -178,4 +160,22 @@ msgid "Title"
 msgstr ""
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
+msgstr ""
+
+msgid "YELLOW = export bouquet   BLUE = search"
+msgstr "YELLOW = export bouquet BLUE = search"
+
+msgid "• Browse thousands of radio playlists by genre and country"
+msgstr ""
+
+msgid "• Export a playlist to a favourites bouquet"
+msgstr ""
+
+msgid "• Hybrid skin for HD / FHD / WQHD / UHD"
+msgstr ""
+
+msgid "• Play stations, next/previous with CH+/CH-"
+msgstr ""
+
+msgid "• Search inside any folder or playlist"
 msgstr ""

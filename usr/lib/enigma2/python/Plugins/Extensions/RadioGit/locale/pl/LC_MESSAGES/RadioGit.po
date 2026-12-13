@@ -17,59 +17,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
-
-msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
-
-msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
-
-msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
-
-msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
-
-msgid " • Search inside any folder or playlist"
-msgstr ""
-
 msgid "%d results for '%s' (EXIT = all)"
-msgstr ""
+msgstr "%d wyników dla „%s” (WYJŚCIE = wszystkie)"
 
 msgid "Audio codec"
-msgstr ""
+msgstr "Kodek audio"
 
 msgid "Bouquet created with %d stations"
-msgstr ""
+msgstr "Bukiet utworzony z %d stacji"
+
+msgid "CH+/CH- or ▲/▼ = next/previous station"
+msgstr "CH+/CH- lub ▲/▼ = następna/poprzednia stacja"
 
 msgid "Close"
-msgstr ""
+msgstr "Zamknąć"
 
 msgid "Codec"
-msgstr ""
+msgstr "Kodek"
 
 msgid "Created by: Lululla"
-msgstr ""
+msgstr "Utworzony przez: Lululla"
 
 msgid "Do you like RadioGit? Buy me a coffee"
-msgstr ""
+msgstr "Czy podoba Ci się RadioGit? Kup mi kawę"
+
+msgid "EXIT = back   RED = quit"
+msgstr "WYJŚCIE = powrót CZERWONY = wyjście"
 
 msgid "Enjoy your music!"
-msgstr ""
+msgstr "Ciesz się muzyką!"
 
 msgid "Exit"
 msgstr "Wyjście"
@@ -78,104 +54,128 @@ msgid ""
 "Export '%s' to a favourites bouquet?\n"
 "\n"
 "It may take some time depending on the number of stations."
-msgstr ""
+msgstr "Wyeksportować „%s” do ulubionego bukietu?\n\nMoże to zająć trochę czasu, w zależności od liczby stacji."
 
 msgid "Export bouquet"
-msgstr ""
+msgstr "Bukiet eksportowy"
 
 msgid "Export failed"
-msgstr ""
+msgstr "Eksport nie powiódł się"
 
 msgid "Features:"
-msgstr ""
+msgstr "Cechy:"
 
 msgid ""
 "Folder: %s\n"
 "\n"
 "OK = open"
-msgstr ""
+msgstr "Folder: %s\n\nOK = otwarte"
 
 msgid "Genre: %s"
-msgstr ""
+msgstr "Gatunek: %s"
 
 msgid "GitHub request limit reached, try again in an hour"
-msgstr ""
+msgstr "Osiągnięto limit żądań w GitHub. Spróbuj ponownie za godzinę"
+
+msgid "INFO = stream details   STOP/EXIT = back"
+msgstr "INFO = szczegóły strumienia STOP/WYJŚCIE = powrót"
 
 msgid "Info"
-msgstr ""
+msgstr "Informacje"
 
 msgid "Item %d / %d"
-msgstr ""
+msgstr "Pozycja %d / %d"
 
 msgid "Keys in the browser:"
-msgstr ""
+msgstr "Klawisze w przeglądarce:"
 
 msgid "Keys in the player:"
-msgstr ""
+msgstr "Klucze w odtwarzaczu:"
 
 msgid "Loading data... Please wait"
-msgstr ""
+msgstr "Ładowanie danych... Proszę czekać"
 
 msgid "Loading folder..."
-msgstr ""
+msgstr "Ładowanie folderu..."
 
 msgid "Loading folders..."
-msgstr ""
+msgstr "Ładowanie folderów..."
 
 msgid "Loading playlist..."
-msgstr ""
+msgstr "Ładowanie playlisty..."
 
 msgid "Network error, try again later"
-msgstr ""
+msgstr "Błąd sieci, spróbuj ponownie później"
 
 msgid "Network error: %s"
-msgstr ""
+msgstr "Błąd sieci: %s"
 
 msgid "No data available"
-msgstr ""
+msgstr "Brak dostępnych danych"
 
 msgid "No results"
-msgstr ""
+msgstr "Brak wyników"
 
 msgid "No results for '%s'"
-msgstr ""
+msgstr "Brak wyników dla „%s”"
 
 msgid "No stations found in this playlist"
-msgstr ""
+msgstr "Na tej liście odtwarzania nie znaleziono żadnych stacji"
+
+msgid "OK = open folder / playlist, play station"
+msgstr "OK = otwórz folder/listę odtwarzania, odtwarzaj stację"
 
 msgid ""
 "Playlist: %s\n"
 "\n"
 "OK = open\n"
 "YELLOW = export bouquet"
-msgstr ""
+msgstr "Playlista: %s\n\nOK = otwarte\nŻÓŁTY = bukiet eksportowy"
 
 msgid "Playlists: github.com/%s"
-msgstr ""
+msgstr "Listy odtwarzania: github.com/%s"
 
 msgid "RadioGit Info"
-msgstr ""
+msgstr "Informacje o RadioGit"
 
 msgid "Scroll"
-msgstr ""
+msgstr "Zwój"
 
 msgid "Search"
 msgstr "Szukaj"
 
 msgid "Search in this list..."
-msgstr ""
+msgstr "Szukaj na tej liście..."
 
 msgid "Server error %s"
-msgstr ""
+msgstr "Błąd serwera %s"
 
 msgid "Station %d / %d"
-msgstr ""
+msgstr "Stacja %d / %d"
 
 msgid "This folder is empty"
-msgstr ""
+msgstr "Ten folder jest pusty"
 
 msgid "Title"
-msgstr ""
+msgstr "Tytuł"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
-msgstr ""
+msgstr "WITAJ WE WTYCZCE RADIOGIT FIRMY LULULLA"
+
+msgid "YELLOW = export bouquet   BLUE = search"
+msgstr "ŻÓŁTY = eksport bukiet NIEBIESKI = wyszukiwanie"
+
+msgid "• Browse thousands of radio playlists by genre and country"
+msgstr "• Przeglądaj tysiące playlist radiowych według gatunku i kraju"
+
+msgid "• Export a playlist to a favourites bouquet"
+msgstr "• Eksportuj listę odtwarzania do bukietu ulubionych"
+
+msgid "• Hybrid skin for HD / FHD / WQHD / UHD"
+msgstr "• Hybrydowa skórka dla HD / FHD / WQHD / UHD"
+
+msgid "• Play stations, next/previous with CH+/CH-"
+msgstr "• Odtwarzaj stacje, następną/poprzednią za pomocą CH+/CH-"
+
+msgid "• Search inside any folder or playlist"
+msgstr "• Szukaj w dowolnym folderze lub liście odtwarzania"

@@ -17,21 +17,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
-
 msgid " • Browse thousands of radio playlists by genre and country"
 msgstr ""
 
@@ -45,6 +30,21 @@ msgid " • Play stations, next/previous with CH+/CH-"
 msgstr ""
 
 msgid " • Search inside any folder or playlist"
+msgstr ""
+
+msgid " CH+/CH- or ▲/▼ = next/previous station"
+msgstr ""
+
+msgid " EXIT = back   RED = quit"
+msgstr ""
+
+msgid " INFO = stream details   STOP/EXIT = back"
+msgstr ""
+
+msgid " OK = open folder / playlist, play station"
+msgstr ""
+
+msgid " YELLOW = export bouquet   BLUE = search"
 msgstr ""
 
 msgid "%d results for '%s' (EXIT = all)"

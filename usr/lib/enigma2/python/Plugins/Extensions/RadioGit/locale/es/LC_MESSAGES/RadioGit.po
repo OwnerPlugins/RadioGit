@@ -1,181 +1,168 @@
-# RadioGit translations
-# Copyright (C) 2025 Lululla Team
-# This file is distributed under the same license as the Lululla package.
-# [lululla] <ekekaz@gmail.com>, 2025.
+# es translations
+# Copyright (C) 2026 Lululla Team
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: RadioGit\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: PACKAGE VERSION\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-05-27 19:17+0000\n"
-"Last-Translator: <EMAIL@ADDRESS>\n"
-"Language-Team: Spanish <es@tp.org.es>\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: es <ekekaz@gmail.com>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
 
 msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
+msgstr " • Explore miles de listas de reproducción de radio por género y país"
 
 msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
+msgstr " • Exportar una lista de reproducción a un ramo de favoritos"
 
 msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
+msgstr " • Piel híbrida para HD / FHD / WQHD / UHD"
 
 msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
+msgstr " • Reproducir estaciones, siguiente/anterior con CH+/CH-"
 
 msgid " • Search inside any folder or playlist"
-msgstr ""
+msgstr " • Buscar dentro de cualquier carpeta o lista de reproducción"
+
+msgid " CH+/CH- or ▲/▼ = next/previous station"
+msgstr " CH+/CH- o ▲/▼ = estación siguiente/anterior"
+
+msgid " EXIT = back   RED = quit"
+msgstr " SALIR = volver ROJO = salir"
+
+msgid " INFO = stream details   STOP/EXIT = back"
+msgstr " INFO = detalles de la transmisión STOP/EXIT = atrás"
+
+msgid " OK = open folder / playlist, play station"
+msgstr " OK = abrir carpeta/lista de reproducción, reproducir estación"
+
+msgid " YELLOW = export bouquet   BLUE = search"
+msgstr " AMARILLO = exportar ramo AZUL = buscar"
 
 msgid "%d results for '%s' (EXIT = all)"
-msgstr ""
+msgstr "%d resultados para '%s' (SALIDA = todo)"
 
 msgid "Audio codec"
-msgstr ""
+msgstr "Códec de audio"
 
 msgid "Bouquet created with %d stations"
-msgstr ""
+msgstr "Ramo creado con %d estaciones"
 
 msgid "Close"
-msgstr ""
+msgstr "Cerca"
 
 msgid "Codec"
-msgstr ""
+msgstr "Códec"
 
 msgid "Created by: Lululla"
-msgstr ""
+msgstr "Creado por: Lululla"
 
 msgid "Do you like RadioGit? Buy me a coffee"
-msgstr ""
+msgstr "¿Te gusta RadioGit? Cómprame un café"
 
 msgid "Enjoy your music!"
-msgstr ""
+msgstr "¡Disfruta tu música!"
 
 msgid "Exit"
 msgstr "Salida"
 
-msgid ""
-"Export '%s' to a favourites bouquet?\n"
-"\n"
-"It may take some time depending on the number of stations."
-msgstr ""
+msgid "Export '%s' to a favourites bouquet?\n\nIt may take some time depending on the number of stations."
+msgstr "¿Exportar '%s' a un ramo de favoritos?\n\nPuede tardar algún tiempo dependiendo del número de estaciones."
 
 msgid "Export bouquet"
-msgstr ""
+msgstr "Ramo de exportación"
 
 msgid "Export failed"
-msgstr ""
+msgstr "Exportación fallida"
 
 msgid "Features:"
-msgstr ""
+msgstr "Características:"
 
-msgid ""
-"Folder: %s\n"
-"\n"
-"OK = open"
-msgstr ""
+msgid "Folder: %s\n\nOK = open"
+msgstr "Carpeta: %s\n\nAceptar = abrir"
 
 msgid "Genre: %s"
-msgstr ""
+msgstr "Género: %s"
 
 msgid "GitHub request limit reached, try again in an hour"
-msgstr ""
+msgstr "Se alcanzó el límite de solicitudes de GitHub. Vuelva a intentarlo en una hora."
 
 msgid "Info"
-msgstr ""
+msgstr "Información"
 
 msgid "Item %d / %d"
-msgstr ""
+msgstr "Artículo %d / %d"
 
 msgid "Keys in the browser:"
-msgstr ""
+msgstr "Claves en el navegador:"
 
 msgid "Keys in the player:"
-msgstr ""
+msgstr "Claves en el reproductor:"
 
 msgid "Loading data... Please wait"
-msgstr ""
+msgstr "Cargando datos... Por favor espera"
 
 msgid "Loading folder..."
-msgstr ""
+msgstr "Cargando carpeta..."
 
 msgid "Loading folders..."
-msgstr ""
+msgstr "Cargando carpetas..."
 
 msgid "Loading playlist..."
-msgstr ""
+msgstr "Cargando lista de reproducción..."
 
 msgid "Network error, try again later"
-msgstr ""
+msgstr "Error de red, inténtalo de nuevo más tarde"
 
 msgid "Network error: %s"
-msgstr ""
+msgstr "Error de red: %s"
 
 msgid "No data available"
-msgstr ""
+msgstr "No hay datos disponibles"
 
 msgid "No results"
-msgstr ""
+msgstr "Sin resultados"
 
 msgid "No results for '%s'"
-msgstr ""
+msgstr "No hay resultados para '%s'"
 
 msgid "No stations found in this playlist"
-msgstr ""
+msgstr "No se encontraron estaciones en esta lista de reproducción."
 
-msgid ""
-"Playlist: %s\n"
-"\n"
-"OK = open\n"
-"YELLOW = export bouquet"
-msgstr ""
+msgid "Playlist: %s\n\nOK = open\nYELLOW = export bouquet"
+msgstr "Lista de reproducción: %s\n\nAceptar = abrir\nAMARILLO = ramo de exportación"
 
 msgid "Playlists: github.com/%s"
-msgstr ""
+msgstr "Listas de reproducción: github.com/%s"
 
 msgid "RadioGit Info"
-msgstr ""
+msgstr "Información de RadioGit"
 
 msgid "Scroll"
-msgstr ""
+msgstr "Voluta"
 
 msgid "Search"
 msgstr "Buscar"
 
 msgid "Search in this list..."
-msgstr ""
+msgstr "Busca en esta lista..."
 
 msgid "Server error %s"
-msgstr ""
+msgstr "Error del servidor %s"
 
 msgid "Station %d / %d"
-msgstr ""
+msgstr "Estación %d / %d"
 
 msgid "This folder is empty"
-msgstr ""
+msgstr "Esta carpeta está vacía"
 
 msgid "Title"
-msgstr ""
+msgstr "Título"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
-msgstr ""
+msgstr "BIENVENIDO AL PLUGIN RADIOGIT DE LULULLA"
+

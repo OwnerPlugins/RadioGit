@@ -17,59 +17,59 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
-
 msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
+msgstr "• Просматривайте тысячи плейлистов радио по жанрам и странам."
 
 msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
+msgstr "• Экспорт плейлиста в список избранного."
 
 msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
+msgstr "• Гибридная оболочка для HD/FHD/WQHD/UHD"
 
 msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
+msgstr "• Воспроизведение станций, следующая/предыдущая с помощью CH+/CH-"
 
 msgid " • Search inside any folder or playlist"
-msgstr ""
+msgstr "• Поиск внутри любой папки или плейлиста."
+
+msgid " CH+/CH- or ▲/▼ = next/previous station"
+msgstr "CH+/CH- или ▲/▼ = следующая/предыдущая станция"
+
+msgid " EXIT = back   RED = quit"
+msgstr "ВЫХОД = назад КРАСНЫЙ = выйти"
+
+msgid " INFO = stream details   STOP/EXIT = back"
+msgstr "INFO = сведения о потоке STOP/EXIT = назад"
+
+msgid " OK = open folder / playlist, play station"
+msgstr "ОК = открыть папку/список воспроизведения, игровую станцию"
+
+msgid " YELLOW = export bouquet   BLUE = search"
+msgstr "ЖЕЛТЫЙ = экспорт букета СИНИЙ = поиск"
 
 msgid "%d results for '%s' (EXIT = all)"
-msgstr ""
+msgstr "%d результатов для '%s' (EXIT = все)"
 
 msgid "Audio codec"
-msgstr ""
+msgstr "Аудиокодек"
 
 msgid "Bouquet created with %d stations"
-msgstr ""
+msgstr "Букет создан с помощью %d станций"
 
 msgid "Close"
-msgstr ""
+msgstr "Закрывать"
 
 msgid "Codec"
-msgstr ""
+msgstr "Кодек"
 
 msgid "Created by: Lululla"
-msgstr ""
+msgstr "Создатель: Лулулла"
 
 msgid "Do you like RadioGit? Buy me a coffee"
-msgstr ""
+msgstr "Вам нравится RadioGit? Купи мне кофе"
 
 msgid "Enjoy your music!"
-msgstr ""
+msgstr "Наслаждайтесь своей музыкой!"
 
 msgid "Exit"
 msgstr "Выход"
@@ -78,104 +78,104 @@ msgid ""
 "Export '%s' to a favourites bouquet?\n"
 "\n"
 "It may take some time depending on the number of stations."
-msgstr ""
+msgstr "Экспортировать '%s' в список избранного?\n\nЭто может занять некоторое время в зависимости от количества станций."
 
 msgid "Export bouquet"
-msgstr ""
+msgstr "Экспортный букет"
 
 msgid "Export failed"
-msgstr ""
+msgstr "Экспорт не удался"
 
 msgid "Features:"
-msgstr ""
+msgstr "Функции:"
 
 msgid ""
 "Folder: %s\n"
 "\n"
 "OK = open"
-msgstr ""
+msgstr "Папка: %s\n\nОК = открыть"
 
 msgid "Genre: %s"
-msgstr ""
+msgstr "Жанр: %s"
 
 msgid "GitHub request limit reached, try again in an hour"
-msgstr ""
+msgstr "Достигнут лимит запросов GitHub. Повторите попытку через час."
 
 msgid "Info"
-msgstr ""
+msgstr "Информация"
 
 msgid "Item %d / %d"
-msgstr ""
+msgstr "Товар %d / %d"
 
 msgid "Keys in the browser:"
-msgstr ""
+msgstr "Ключи в браузере:"
 
 msgid "Keys in the player:"
-msgstr ""
+msgstr "Ключи в плеере:"
 
 msgid "Loading data... Please wait"
-msgstr ""
+msgstr "Загрузка данных... Пожалуйста, подождите"
 
 msgid "Loading folder..."
-msgstr ""
+msgstr "Загрузка папки..."
 
 msgid "Loading folders..."
-msgstr ""
+msgstr "Загрузка папок..."
 
 msgid "Loading playlist..."
-msgstr ""
+msgstr "Загрузка плейлиста..."
 
 msgid "Network error, try again later"
-msgstr ""
+msgstr "Ошибка сети, повторите попытку позже."
 
 msgid "Network error: %s"
-msgstr ""
+msgstr "Ошибка сети: %s"
 
 msgid "No data available"
-msgstr ""
+msgstr "Нет доступных данных"
 
 msgid "No results"
-msgstr ""
+msgstr "Нет результатов"
 
 msgid "No results for '%s'"
-msgstr ""
+msgstr "Нет результатов по запросу \"%s\""
 
 msgid "No stations found in this playlist"
-msgstr ""
+msgstr "В этом плейлисте не найдено станций"
 
 msgid ""
 "Playlist: %s\n"
 "\n"
 "OK = open\n"
 "YELLOW = export bouquet"
-msgstr ""
+msgstr "Плейлист: %s\n\nОК = открыть\nЖЕЛТЫЙ = экспортный букет"
 
 msgid "Playlists: github.com/%s"
-msgstr ""
+msgstr "Плейлисты: github.com/%s"
 
 msgid "RadioGit Info"
-msgstr ""
+msgstr "Информация о RadioGit"
 
 msgid "Scroll"
-msgstr ""
+msgstr "Прокрутка"
 
 msgid "Search"
 msgstr "Поиск"
 
 msgid "Search in this list..."
-msgstr ""
+msgstr "Искать в этом списке..."
 
 msgid "Server error %s"
-msgstr ""
+msgstr "Ошибка сервера %s"
 
 msgid "Station %d / %d"
-msgstr ""
+msgstr "Станция %d / %d"
 
 msgid "This folder is empty"
-msgstr ""
+msgstr "Эта папка пуста"
 
 msgid "Title"
-msgstr ""
+msgstr "Заголовок"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
-msgstr ""
+msgstr "ДОБРО ПОЖАЛОВАТЬ В ПЛАГИН RADIOGIT ОТ LULULLA"

@@ -16,59 +16,35 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
-
-msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
-
-msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
-
-msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
-
-msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
-
-msgid " • Search inside any folder or playlist"
-msgstr ""
-
 msgid "%d results for '%s' (EXIT = all)"
-msgstr ""
+msgstr "%d نتیجه برای '%s' (EXIT = همه)"
 
 msgid "Audio codec"
-msgstr ""
+msgstr "کدک صوتی"
 
 msgid "Bouquet created with %d stations"
-msgstr ""
+msgstr "دسته گل با %d ایستگاه ایجاد شد"
+
+msgid "CH+/CH- or ▲/▼ = next/previous station"
+msgstr "CH+/CH- یا ▲/▼ = ایستگاه بعدی/قبلی"
 
 msgid "Close"
-msgstr ""
+msgstr "بستن"
 
 msgid "Codec"
-msgstr ""
+msgstr "کدک"
 
 msgid "Created by: Lululla"
-msgstr ""
+msgstr "ایجاد شده توسط: Lululla"
 
 msgid "Do you like RadioGit? Buy me a coffee"
-msgstr ""
+msgstr "آیا RadioGit را دوست دارید؟ برام قهوه بخر"
+
+msgid "EXIT = back   RED = quit"
+msgstr "EXIT = پشت قرمز = ترک"
 
 msgid "Enjoy your music!"
-msgstr ""
+msgstr "از موسیقی خود لذت ببرید!"
 
 msgid "Exit"
 msgstr "خارج شوید"
@@ -77,104 +53,128 @@ msgid ""
 "Export '%s' to a favourites bouquet?\n"
 "\n"
 "It may take some time depending on the number of stations."
-msgstr ""
+msgstr "\"%s\" به دسته گل مورد علاقه صادر شود؟\n\nبسته به تعداد ایستگاه ها ممکن است کمی طول بکشد."
 
 msgid "Export bouquet"
-msgstr ""
+msgstr "دسته گل صادراتی"
 
 msgid "Export failed"
-msgstr ""
+msgstr "صادرات انجام نشد"
 
 msgid "Features:"
-msgstr ""
+msgstr "ویژگی ها:"
 
 msgid ""
 "Folder: %s\n"
 "\n"
 "OK = open"
-msgstr ""
+msgstr "پوشه: %s\n\nخوب = باز"
 
 msgid "Genre: %s"
-msgstr ""
+msgstr "ژانر: %s"
 
 msgid "GitHub request limit reached, try again in an hour"
-msgstr ""
+msgstr "به محدودیت درخواست GitHub رسیده است، یک ساعت دیگر دوباره امتحان کنید"
+
+msgid "INFO = stream details   STOP/EXIT = back"
+msgstr "INFO = جزئیات جریان STOP/EXIT = بازگشت"
 
 msgid "Info"
-msgstr ""
+msgstr "اطلاعات"
 
 msgid "Item %d / %d"
-msgstr ""
+msgstr "مورد %d / %d"
 
 msgid "Keys in the browser:"
-msgstr ""
+msgstr "کلیدهای موجود در مرورگر:"
 
 msgid "Keys in the player:"
-msgstr ""
+msgstr "کلیدهای موجود در پخش کننده:"
 
 msgid "Loading data... Please wait"
-msgstr ""
+msgstr "در حال بارگیری داده ها... لطفاً صبر کنید"
 
 msgid "Loading folder..."
-msgstr ""
+msgstr "در حال بارگیری پوشه..."
 
 msgid "Loading folders..."
-msgstr ""
+msgstr "در حال بارگیری پوشه ها..."
 
 msgid "Loading playlist..."
-msgstr ""
+msgstr "در حال بارگیری لیست پخش..."
 
 msgid "Network error, try again later"
-msgstr ""
+msgstr "خطای شبکه، بعداً دوباره امتحان کنید"
 
 msgid "Network error: %s"
-msgstr ""
+msgstr "خطای شبکه: %s"
 
 msgid "No data available"
-msgstr ""
+msgstr "هیچ داده ای در دسترس نیست"
 
 msgid "No results"
-msgstr ""
+msgstr "هیچ نتیجه ای وجود ندارد"
 
 msgid "No results for '%s'"
-msgstr ""
+msgstr "هیچ نتیجه ای برای '%s' وجود ندارد"
 
 msgid "No stations found in this playlist"
-msgstr ""
+msgstr "هیچ ایستگاهی در این لیست پخش یافت نشد"
+
+msgid "OK = open folder / playlist, play station"
+msgstr "OK = باز کردن پوشه / لیست پخش، ایستگاه پخش"
 
 msgid ""
 "Playlist: %s\n"
 "\n"
 "OK = open\n"
 "YELLOW = export bouquet"
-msgstr ""
+msgstr "لیست پخش: %s\n\nخوب = باز\nزرد = دسته گل صادراتی"
 
 msgid "Playlists: github.com/%s"
-msgstr ""
+msgstr "لیست های پخش: github.com/%s"
 
 msgid "RadioGit Info"
-msgstr ""
+msgstr "اطلاعات RadioGit"
 
 msgid "Scroll"
-msgstr ""
+msgstr "اسکرول کنید"
 
 msgid "Search"
 msgstr "جستجو کنید"
 
 msgid "Search in this list..."
-msgstr ""
+msgstr "جستجو در این لیست ..."
 
 msgid "Server error %s"
-msgstr ""
+msgstr "خطای سرور %s"
 
 msgid "Station %d / %d"
-msgstr ""
+msgstr "ایستگاه %d / %d"
 
 msgid "This folder is empty"
-msgstr ""
+msgstr "این پوشه خالی است"
 
 msgid "Title"
-msgstr ""
+msgstr "عنوان"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
-msgstr ""
+msgstr "به پلاگین RADIOGIT BY LULULLA خوش آمدید"
+
+msgid "YELLOW = export bouquet   BLUE = search"
+msgstr "زرد = دسته گل صادراتی آبی = جستجو"
+
+msgid "• Browse thousands of radio playlists by genre and country"
+msgstr "• هزاران لیست پخش رادیویی را بر اساس ژانر و کشور مرور کنید"
+
+msgid "• Export a playlist to a favourites bouquet"
+msgstr "• صادرات یک لیست پخش به یک دسته گل مورد علاقه"
+
+msgid "• Hybrid skin for HD / FHD / WQHD / UHD"
+msgstr "• پوست هیبریدی برای HD / FHD / WQHD / UHD"
+
+msgid "• Play stations, next/previous with CH+/CH-"
+msgstr "• ایستگاه های پخش، بعدی/قبلی با CH+/CH-"
+
+msgid "• Search inside any folder or playlist"
+msgstr "• در هر پوشه یا لیست پخش جستجو کنید"

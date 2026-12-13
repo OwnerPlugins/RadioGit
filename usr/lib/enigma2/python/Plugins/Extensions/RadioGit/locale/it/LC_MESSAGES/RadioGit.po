@@ -17,36 +17,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr " CH+/CH- o ▲/▼ = stazione successiva/precedente"
-
-msgid " EXIT = back   RED = quit"
-msgstr " EXIT = indietro   ROSSO = esci"
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr " INFO = dettagli stream   STOP/EXIT = indietro"
-
-msgid " OK = open folder / playlist, play station"
-msgstr " OK = apri cartella / playlist, ascolta stazione"
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr " GIALLO = esporta bouquet   BLU = cerca"
-
-msgid " • Browse thousands of radio playlists by genre and country"
-msgstr " • Sfoglia migliaia di playlist radio per genere e paese"
-
-msgid " • Export a playlist to a favourites bouquet"
-msgstr " • Esporta una playlist in un bouquet dei preferiti"
-
-msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr " • Skin ibrida per HD / FHD / WQHD / UHD"
-
-msgid " • Play stations, next/previous with CH+/CH-"
-msgstr " • Ascolta le stazioni, successiva/precedente con CH+/CH-"
-
-msgid " • Search inside any folder or playlist"
-msgstr " • Cerca in qualsiasi cartella o playlist"
-
 msgid "%d results for '%s' (EXIT = all)"
 msgstr "%d risultati per '%s' (EXIT = tutti)"
 
@@ -55,6 +25,10 @@ msgstr "Codec audio"
 
 msgid "Bouquet created with %d stations"
 msgstr "Bouquet creato con %d stazioni"
+
+#, fuzzy
+msgid "CH+/CH- or ▲/▼ = next/previous station"
+msgstr " CH+/CH- o ▲/▼ = stazione successiva/precedente"
 
 msgid "Close"
 msgstr "Chiudi"
@@ -67,6 +41,10 @@ msgstr "Creato da: Lululla"
 
 msgid "Do you like RadioGit? Buy me a coffee"
 msgstr "Ti piace RadioGit? Offrimi un caffè"
+
+#, fuzzy
+msgid "EXIT = back   RED = quit"
+msgstr " EXIT = indietro   ROSSO = esci"
 
 msgid "Enjoy your music!"
 msgstr "Buon ascolto!"
@@ -106,6 +84,10 @@ msgstr "Genere: %s"
 
 msgid "GitHub request limit reached, try again in an hour"
 msgstr "Raggiunto il limite di richieste a GitHub, riprova tra un'ora"
+
+#, fuzzy
+msgid "INFO = stream details   STOP/EXIT = back"
+msgstr " INFO = dettagli stream   STOP/EXIT = indietro"
 
 msgid "Info"
 msgstr "Info"
@@ -149,6 +131,10 @@ msgstr "Nessun risultato per '%s'"
 msgid "No stations found in this playlist"
 msgstr "Nessuna stazione in questa playlist"
 
+#, fuzzy
+msgid "OK = open folder / playlist, play station"
+msgstr " OK = apri cartella / playlist, ascolta stazione"
+
 msgid ""
 "Playlist: %s\n"
 "\n"
@@ -189,3 +175,27 @@ msgstr "Titolo"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
 msgstr "BENVENUTO NEL PLUGIN RADIOGIT DI LULULLA"
+
+#, fuzzy
+msgid "YELLOW = export bouquet   BLUE = search"
+msgstr " GIALLO = esporta bouquet   BLU = cerca"
+
+#, fuzzy
+msgid "• Browse thousands of radio playlists by genre and country"
+msgstr " • Sfoglia migliaia di playlist radio per genere e paese"
+
+#, fuzzy
+msgid "• Export a playlist to a favourites bouquet"
+msgstr " • Esporta una playlist in un bouquet dei preferiti"
+
+#, fuzzy
+msgid "• Hybrid skin for HD / FHD / WQHD / UHD"
+msgstr " • Skin ibrida per HD / FHD / WQHD / UHD"
+
+#, fuzzy
+msgid "• Play stations, next/previous with CH+/CH-"
+msgstr " • Ascolta le stazioni, successiva/precedente con CH+/CH-"
+
+#, fuzzy
+msgid "• Search inside any folder or playlist"
+msgstr " • Cerca in qualsiasi cartella o playlist"

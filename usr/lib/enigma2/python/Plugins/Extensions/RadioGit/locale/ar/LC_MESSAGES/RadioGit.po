@@ -1,180 +1,168 @@
-# RadioGit translations
-# Copyright (C) 2025 Lululla Team
-# This file is distributed under the same license as the Lululla package.
-# [lululla] <ekekaz@gmail.com>, 2025.
+# ar translations
+# Copyright (C) 2026 Lululla Team
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: RadioGit\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: PACKAGE VERSION\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-05-27 19:16+0000\n"
-"Last-Translator: <EMAIL@ADDRESS>\n"
-"Language-Team: Arabic <(nothing)>\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: ar <ekekaz@gmail.com>\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid " CH+/CH- or ▲/▼ = next/previous station"
-msgstr ""
-
-msgid " EXIT = back   RED = quit"
-msgstr ""
-
-msgid " INFO = stream details   STOP/EXIT = back"
-msgstr ""
-
-msgid " OK = open folder / playlist, play station"
-msgstr ""
-
-msgid " YELLOW = export bouquet   BLUE = search"
-msgstr ""
-
 msgid " • Browse thousands of radio playlists by genre and country"
-msgstr ""
+msgstr " • تصفح الآلاف من قوائم تشغيل الراديو حسب النوع والبلد"
 
 msgid " • Export a playlist to a favourites bouquet"
-msgstr ""
+msgstr " • تصدير قائمة التشغيل إلى باقة المفضلة"
 
 msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
-msgstr ""
+msgstr " • جلد هجين لـ HD / FHD / WQHD / UHD"
 
 msgid " • Play stations, next/previous with CH+/CH-"
-msgstr ""
+msgstr " • محطات التشغيل، التالية/السابقة مع CH+/CH-"
 
 msgid " • Search inside any folder or playlist"
-msgstr ""
+msgstr " • البحث داخل أي مجلد أو قائمة التشغيل"
+
+msgid " CH+/CH- or ▲/▼ = next/previous station"
+msgstr " CH+/CH- أو ▲/▼ = المحطة التالية/السابقة"
+
+msgid " EXIT = back   RED = quit"
+msgstr " خروج = رجوع أحمر = إنهاء"
+
+msgid " INFO = stream details   STOP/EXIT = back"
+msgstr " INFO = تفاصيل الدفق STOP/EXIT = العودة"
+
+msgid " OK = open folder / playlist, play station"
+msgstr " موافق = فتح المجلد / قائمة التشغيل، محطة اللعب"
+
+msgid " YELLOW = export bouquet   BLUE = search"
+msgstr " الأصفر = باقة التصدير، الأزرق = البحث"
 
 msgid "%d results for '%s' (EXIT = all)"
-msgstr ""
+msgstr "%d نتيجة لـ '%s' (EXIT = الكل)"
 
 msgid "Audio codec"
-msgstr ""
+msgstr "برنامج ترميز الصوت"
 
 msgid "Bouquet created with %d stations"
-msgstr ""
+msgstr "تم إنشاء الباقة باستخدام %d محطة"
 
 msgid "Close"
-msgstr ""
+msgstr "يغلق"
 
 msgid "Codec"
-msgstr ""
+msgstr "الترميز"
 
 msgid "Created by: Lululla"
-msgstr ""
+msgstr "من تأليف: لولولا"
 
 msgid "Do you like RadioGit? Buy me a coffee"
-msgstr ""
+msgstr "هل تحب راديوجيت؟ اشتري لي قهوة"
 
 msgid "Enjoy your music!"
-msgstr ""
+msgstr "استمتع بالموسيقى الخاصة بك!"
 
 msgid "Exit"
 msgstr "مخرج"
 
-msgid ""
-"Export '%s' to a favourites bouquet?\n"
-"\n"
-"It may take some time depending on the number of stations."
-msgstr ""
+msgid "Export '%s' to a favourites bouquet?\n\nIt may take some time depending on the number of stations."
+msgstr "هل تريد تصدير '%s' إلى باقة المفضلة؟\n\nقد يستغرق الأمر بعض الوقت حسب عدد المحطات."
 
 msgid "Export bouquet"
-msgstr ""
+msgstr "باقة التصدير"
 
 msgid "Export failed"
-msgstr ""
+msgstr "فشل التصدير"
 
 msgid "Features:"
-msgstr ""
+msgstr "سمات:"
 
-msgid ""
-"Folder: %s\n"
-"\n"
-"OK = open"
-msgstr ""
+msgid "Folder: %s\n\nOK = open"
+msgstr "المجلد: %s\n\nموافق = مفتوح"
 
 msgid "Genre: %s"
-msgstr ""
+msgstr "النوع: %s"
 
 msgid "GitHub request limit reached, try again in an hour"
-msgstr ""
+msgstr "تم الوصول إلى حد طلب GitHub، حاول مرة أخرى خلال ساعة"
 
 msgid "Info"
-msgstr ""
+msgstr "معلومات"
 
 msgid "Item %d / %d"
-msgstr ""
+msgstr "العنصر %d / %d"
 
 msgid "Keys in the browser:"
-msgstr ""
+msgstr "المفاتيح في المتصفح:"
 
 msgid "Keys in the player:"
-msgstr ""
+msgstr "المفاتيح الموجودة في المشغل:"
 
 msgid "Loading data... Please wait"
-msgstr ""
+msgstr "جارٍ تحميل البيانات... الرجاء الانتظار"
 
 msgid "Loading folder..."
-msgstr ""
+msgstr "جارٍ تحميل المجلد..."
 
 msgid "Loading folders..."
-msgstr ""
+msgstr "جارٍ تحميل المجلدات..."
 
 msgid "Loading playlist..."
-msgstr ""
+msgstr "جارٍ تحميل قائمة التشغيل..."
 
 msgid "Network error, try again later"
-msgstr ""
+msgstr "حدث خطأ في الشبكة، حاول مرة أخرى لاحقًا"
 
 msgid "Network error: %s"
-msgstr ""
+msgstr "خطأ في الشبكة: %s"
 
 msgid "No data available"
-msgstr ""
+msgstr "لا توجد بيانات متاحة"
 
 msgid "No results"
-msgstr ""
+msgstr "لا توجد نتائج"
 
 msgid "No results for '%s'"
-msgstr ""
+msgstr "لا توجد نتائج لـ '%s'"
 
 msgid "No stations found in this playlist"
-msgstr ""
+msgstr "لم يتم العثور على محطات في قائمة التشغيل هذه"
 
-msgid ""
-"Playlist: %s\n"
-"\n"
-"OK = open\n"
-"YELLOW = export bouquet"
-msgstr ""
+msgid "Playlist: %s\n\nOK = open\nYELLOW = export bouquet"
+msgstr "قائمة التشغيل: %s\n\nموافق = مفتوح\nالأصفر = باقة التصدير"
 
 msgid "Playlists: github.com/%s"
-msgstr ""
+msgstr "قوائم التشغيل: github.com/%s"
 
 msgid "RadioGit Info"
-msgstr ""
+msgstr "معلومات راديوجيت"
 
 msgid "Scroll"
-msgstr ""
+msgstr "قم بالتمرير"
 
 msgid "Search"
 msgstr "يبحث"
 
 msgid "Search in this list..."
-msgstr ""
+msgstr "ابحث في هذه القائمة..."
 
 msgid "Server error %s"
-msgstr ""
+msgstr "خطأ في الخادم %s"
 
 msgid "Station %d / %d"
-msgstr ""
+msgstr "المحطة %d / %d"
 
 msgid "This folder is empty"
-msgstr ""
+msgstr "هذا المجلد فارغ"
 
 msgid "Title"
-msgstr ""
+msgstr "عنوان"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
-msgstr ""
+msgstr "مرحبًا بك في برنامج RADIOGIT الإضافي من LULULLA"
+
