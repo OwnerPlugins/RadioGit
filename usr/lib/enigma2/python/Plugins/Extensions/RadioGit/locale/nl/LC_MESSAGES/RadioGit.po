@@ -53,7 +53,7 @@ msgid "Bouquet created with %d stations"
 msgstr "Boeket gemaakt met %d stations"
 
 msgid "Close"
-msgstr "Dichtbij"
+msgstr "Sluiten"
 
 msgid "Codec"
 msgstr "Codec"
@@ -68,7 +68,7 @@ msgid "Enjoy your music!"
 msgstr "Geniet van je muziek!"
 
 msgid "Exit"
-msgstr "Uitgang"
+msgstr "Afsluiten"
 
 msgid "Export '%s' to a favourites bouquet?\n\nIt may take some time depending on the number of stations."
 msgstr "'%s' exporteren naar een favorietenboeket?\n\nHet kan enige tijd duren, afhankelijk van het aantal stations."
@@ -146,7 +146,7 @@ msgid "Scroll"
 msgstr "Rol"
 
 msgid "Search"
-msgstr "Zoekopdracht"
+msgstr "Zoeken"
 
 msgid "Search in this list..."
 msgstr "Zoek in deze lijst..."
@@ -165,4 +165,3 @@ msgstr "Titel"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
 msgstr "WELKOM BIJ RADIOGIT-PLUGIN VAN LULULLA"
-

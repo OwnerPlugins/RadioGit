@@ -21,7 +21,7 @@ msgid "Download Error"
 msgstr "Errore di download"
 
 msgid "Exit"
-msgstr "Uscita"
+msgstr "Esci"
 
 msgid "Export TV"
 msgstr "Esporta TV"
@@ -36,7 +36,7 @@ msgid "Radio N°%s"
 msgstr ""
 
 msgid "Search"
-msgstr "Ricerca"
+msgstr "Cerca"
 
 msgid "Select"
 msgstr "Selezionare"

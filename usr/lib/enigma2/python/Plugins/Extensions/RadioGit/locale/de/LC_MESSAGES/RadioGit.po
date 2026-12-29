@@ -68,7 +68,7 @@ msgid "Enjoy your music!"
 msgstr "Genießen Sie Ihre Musik!"
 
 msgid "Exit"
-msgstr "Ausfahrt"
+msgstr "Beenden"
 
 msgid "Export '%s' to a favourites bouquet?\n\nIt may take some time depending on the number of stations."
 msgstr "„%s“ in einen Favoritenstrauß exportieren?\n\nAbhängig von der Anzahl der Stationen kann es einige Zeit dauern."
@@ -165,4 +165,3 @@ msgstr "Titel"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
 msgstr "WILLKOMMEN BEI RADIOGIT PLUGIN VON LULULLA"
-

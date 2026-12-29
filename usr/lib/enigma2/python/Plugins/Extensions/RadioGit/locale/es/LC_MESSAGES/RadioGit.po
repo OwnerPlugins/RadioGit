@@ -53,7 +53,7 @@ msgid "Bouquet created with %d stations"
 msgstr "Ramo creado con %d estaciones"
 
 msgid "Close"
-msgstr "Cerca"
+msgstr "Cerrar"
 
 msgid "Codec"
 msgstr "Códec"
@@ -68,7 +68,7 @@ msgid "Enjoy your music!"
 msgstr "¡Disfruta tu música!"
 
 msgid "Exit"
-msgstr "Salida"
+msgstr "Salir"
 
 msgid "Export '%s' to a favourites bouquet?\n\nIt may take some time depending on the number of stations."
 msgstr "¿Exportar '%s' a un ramo de favoritos?\n\nPuede tardar algún tiempo dependiendo del número de estaciones."
@@ -165,4 +165,3 @@ msgstr "Título"
 
 msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
 msgstr "BIENVENIDO AL PLUGIN RADIOGIT DE LULULLA"
-
