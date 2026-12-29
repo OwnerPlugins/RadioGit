@@ -1,0 +1,168 @@
+# el translations
+# Copyright (C) 2026 Lululla Team
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: el <ekekaz@gmail.com>\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid " • Browse thousands of radio playlists by genre and country"
+msgstr " • Περιηγηθείτε σε χιλιάδες λίστες αναπαραγωγής ραδιοφώνου ανά είδος και χώρα"
+
+msgid " • Export a playlist to a favourites bouquet"
+msgstr " • Εξαγωγή μιας λίστας αναπαραγωγής σε ένα μπουκέτο αγαπημένων"
+
+msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
+msgstr " • Υβριδικό δέρμα για HD / FHD / WQHD / UHD"
+
+msgid " • Play stations, next/previous with CH+/CH-"
+msgstr " • Σταθμοί αναπαραγωγής, επόμενο/προηγούμενο με CH+/CH-"
+
+msgid " • Search inside any folder or playlist"
+msgstr " • Αναζήτηση σε οποιονδήποτε φάκελο ή λίστα αναπαραγωγής"
+
+msgid " CH+/CH- or ▲/▼ = next/previous station"
+msgstr " CH+/CH- ή ▲/▼ = επόμενος/προηγούμενος σταθμός"
+
+msgid " EXIT = back   RED = quit"
+msgstr " EXIT = πίσω ΚΟΚΚΙΝΟ = έξοδος"
+
+msgid " INFO = stream details   STOP/EXIT = back"
+msgstr " INFO = λεπτομέρειες ροής STOP/EXIT = επιστροφή"
+
+msgid " OK = open folder / playlist, play station"
+msgstr " OK = άνοιγμα φακέλου / playlist, play station"
+
+msgid " YELLOW = export bouquet   BLUE = search"
+msgstr " ΚΙΤΡΙΝΟ = μπουκέτο εξαγωγής ΜΠΛΕ = αναζήτηση"
+
+msgid "%d results for '%s' (EXIT = all)"
+msgstr "%d αποτελέσματα για '%s' (EXIT = όλα)"
+
+msgid "Audio codec"
+msgstr "Κωδικοποιητής ήχου"
+
+msgid "Bouquet created with %d stations"
+msgstr "Μπουκέτο που δημιουργήθηκε με %d σταθμούς"
+
+msgid "Close"
+msgstr "Κοντά"
+
+msgid "Codec"
+msgstr "Κωδικοποιητής"
+
+msgid "Created by: Lululla"
+msgstr "Δημιουργήθηκε από: Lululla"
+
+msgid "Do you like RadioGit? Buy me a coffee"
+msgstr "Σας αρέσει το RadioGit; Αγόρασέ μου έναν καφέ"
+
+msgid "Enjoy your music!"
+msgstr "Απολαύστε τη μουσική σας!"
+
+msgid "Exit"
+msgstr "Εξοδος"
+
+msgid "Export '%s' to a favourites bouquet?\n\nIt may take some time depending on the number of stations."
+msgstr "Εξαγωγή του '%s' σε ένα μπουκέτο αγαπημένων;\n\nΜπορεί να χρειαστεί λίγος χρόνος, ανάλογα με τον αριθμό των σταθμών."
+
+msgid "Export bouquet"
+msgstr "Μπουκέτο εξαγωγής"
+
+msgid "Export failed"
+msgstr "Η εξαγωγή απέτυχε"
+
+msgid "Features:"
+msgstr "Χαρακτηριστικά:"
+
+msgid "Folder: %s\n\nOK = open"
+msgstr "Φάκελος: %s\n\nOK = ανοιχτός"
+
+msgid "Genre: %s"
+msgstr "Είδος: %s"
+
+msgid "GitHub request limit reached, try again in an hour"
+msgstr "Συμπληρώθηκε το όριο αιτημάτων GitHub, δοκιμάστε ξανά σε μια ώρα"
+
+msgid "Info"
+msgstr "Πληροφορίες"
+
+msgid "Item %d / %d"
+msgstr "Στοιχείο %d / %d"
+
+msgid "Keys in the browser:"
+msgstr "Κλειδιά στο πρόγραμμα περιήγησης:"
+
+msgid "Keys in the player:"
+msgstr "Πλήκτρα στο πρόγραμμα αναπαραγωγής:"
+
+msgid "Loading data... Please wait"
+msgstr "Φόρτωση δεδομένων... Περιμένετε"
+
+msgid "Loading folder..."
+msgstr "Φόρτωση φακέλου..."
+
+msgid "Loading folders..."
+msgstr "Φόρτωση φακέλων..."
+
+msgid "Loading playlist..."
+msgstr "Φόρτωση λίστας αναπαραγωγής..."
+
+msgid "Network error, try again later"
+msgstr "Σφάλμα δικτύου, δοκιμάστε ξανά αργότερα"
+
+msgid "Network error: %s"
+msgstr "Σφάλμα δικτύου: %s"
+
+msgid "No data available"
+msgstr "Δεν υπάρχουν διαθέσιμα δεδομένα"
+
+msgid "No results"
+msgstr "Κανένα αποτέλεσμα"
+
+msgid "No results for '%s'"
+msgstr "Δεν υπάρχουν αποτελέσματα για '%s'"
+
+msgid "No stations found in this playlist"
+msgstr "Δεν βρέθηκαν σταθμοί σε αυτήν τη λίστα αναπαραγωγής"
+
+msgid "Playlist: %s\n\nOK = open\nYELLOW = export bouquet"
+msgstr "Λίστα αναπαραγωγής: %s\n\nOK = open\nYELLOW = εξαγωγή μπουκέτο"
+
+msgid "Playlists: github.com/%s"
+msgstr "Λίστες αναπαραγωγής: github.com/%s"
+
+msgid "RadioGit Info"
+msgstr "Πληροφορίες RadioGit"
+
+msgid "Scroll"
+msgstr "Πάπυρος"
+
+msgid "Search"
+msgstr "Ερευνα"
+
+msgid "Search in this list..."
+msgstr "Αναζήτηση σε αυτή τη λίστα..."
+
+msgid "Server error %s"
+msgstr "Σφάλμα διακομιστή %s"
+
+msgid "Station %d / %d"
+msgstr "Σταθμός %d / %d"
+
+msgid "This folder is empty"
+msgstr "Αυτός ο φάκελος είναι κενός"
+
+msgid "Title"
+msgstr "Τίτλος"
+
+msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
+msgstr "ΚΑΛΩΣ ΟΡΙΣΑΤΕ ΣΤΟ PLUGIN RADIOGIT BY LULULLA"
+

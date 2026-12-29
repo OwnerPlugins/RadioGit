@@ -90,6 +90,7 @@ from Tools.Directories import SCOPE_PLUGINS, resolveFilename
 from . import _, __version__
 from . import Utils
 from .lib.skin_scaler import get_scaler
+from .updater import UpdateNotifier
 
 __author__ = "Lululla"
 
@@ -416,6 +417,7 @@ class RadioGitMain(Screen):
             }, -1)
 
         self.onLayoutFinish.append(self.load_root)
+        self.onLayoutFinish.append(UpdateNotifier(self).start)
         self.onClose.append(self.stop_timers)
 
     # -- helpers ----------------------------------------------------------

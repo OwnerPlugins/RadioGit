@@ -1,7 +1,7 @@
 #!/bin/bash
 
-version='2.0'
-changelog='\nRestyle gui and code'
+version='2.1'
+changelog='- Popup when a new version is available\n- Missing skins and library added'
 
 TMPPATH=/tmp/RadioGit-install
 FILEPATH=/tmp/RadioGit-main.tar.gz

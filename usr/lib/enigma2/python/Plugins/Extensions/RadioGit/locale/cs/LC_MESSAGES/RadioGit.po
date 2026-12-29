@@ -1,0 +1,168 @@
+# cs translations
+# Copyright (C) 2026 Lululla Team
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: cs <ekekaz@gmail.com>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid " • Browse thousands of radio playlists by genre and country"
+msgstr " • Procházejte tisíce seznamů skladeb rádia podle žánru a země"
+
+msgid " • Export a playlist to a favourites bouquet"
+msgstr " • Export seznamu skladeb do oblíbené kytice"
+
+msgid " • Hybrid skin for HD / FHD / WQHD / UHD"
+msgstr " • Hybridní vzhled pro HD / FHD / WQHD / UHD"
+
+msgid " • Play stations, next/previous with CH+/CH-"
+msgstr " • Přehrát stanice, další/předchozí pomocí CH+/CH-"
+
+msgid " • Search inside any folder or playlist"
+msgstr " • Vyhledávání v libovolné složce nebo seznamu skladeb"
+
+msgid " CH+/CH- or ▲/▼ = next/previous station"
+msgstr " CH+/CH- nebo ▲/▼ = další/předchozí stanice"
+
+msgid " EXIT = back   RED = quit"
+msgstr " EXIT = zpět ČERVENÁ = skončit"
+
+msgid " INFO = stream details   STOP/EXIT = back"
+msgstr " INFO = podrobnosti o streamu STOP/EXIT = zpět"
+
+msgid " OK = open folder / playlist, play station"
+msgstr " OK = otevřít složku / seznam skladeb, stanici přehrávání"
+
+msgid " YELLOW = export bouquet   BLUE = search"
+msgstr " ŽLUTÁ = exportní kytice MODRÁ = hledat"
+
+msgid "%d results for '%s' (EXIT = all)"
+msgstr "%d výsledků pro '%s' (EXIT = vše)"
+
+msgid "Audio codec"
+msgstr "Zvukový kodek"
+
+msgid "Bouquet created with %d stations"
+msgstr "Kytice vytvořená s %d stanicemi"
+
+msgid "Close"
+msgstr "Blízko"
+
+msgid "Codec"
+msgstr "kodek"
+
+msgid "Created by: Lululla"
+msgstr "Vytvořil: Lululla"
+
+msgid "Do you like RadioGit? Buy me a coffee"
+msgstr "Líbí se vám software RadioGit? Kup mi kávu"
+
+msgid "Enjoy your music!"
+msgstr "Užijte si hudbu!"
+
+msgid "Exit"
+msgstr "Výstup"
+
+msgid "Export '%s' to a favourites bouquet?\n\nIt may take some time depending on the number of stations."
+msgstr "Exportovat '%s' do oblíbené kytice?\n\nV závislosti na počtu stanic to může nějakou dobu trvat."
+
+msgid "Export bouquet"
+msgstr "Exportní kytice"
+
+msgid "Export failed"
+msgstr "Export se nezdařil"
+
+msgid "Features:"
+msgstr "Vlastnosti:"
+
+msgid "Folder: %s\n\nOK = open"
+msgstr "Složka: %s\n\nOK = otevřít"
+
+msgid "Genre: %s"
+msgstr "Žánr: %s"
+
+msgid "GitHub request limit reached, try again in an hour"
+msgstr "Byl dosažen limit požadavků GitHubu, zkuste to znovu za hodinu"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Item %d / %d"
+msgstr "Položka %d / %d"
+
+msgid "Keys in the browser:"
+msgstr "Klíče v prohlížeči:"
+
+msgid "Keys in the player:"
+msgstr "Klíče v přehrávači:"
+
+msgid "Loading data... Please wait"
+msgstr "Načítání dat... Čekejte prosím"
+
+msgid "Loading folder..."
+msgstr "Načítání složky..."
+
+msgid "Loading folders..."
+msgstr "Načítání složek..."
+
+msgid "Loading playlist..."
+msgstr "Načítání seznamu skladeb..."
+
+msgid "Network error, try again later"
+msgstr "Chyba sítě, zkuste to znovu později"
+
+msgid "Network error: %s"
+msgstr "Chyba sítě: %s"
+
+msgid "No data available"
+msgstr "Nejsou k dispozici žádné údaje"
+
+msgid "No results"
+msgstr "Žádné výsledky"
+
+msgid "No results for '%s'"
+msgstr "Žádné výsledky pro '%s'"
+
+msgid "No stations found in this playlist"
+msgstr "V tomto seznamu skladeb nebyly nalezeny žádné stanice"
+
+msgid "Playlist: %s\n\nOK = open\nYELLOW = export bouquet"
+msgstr "Playlist: %s\n\nOK = open\nYELLOW = exportovat kytici"
+
+msgid "Playlists: github.com/%s"
+msgstr "Seznamy skladeb: github.com/%s"
+
+msgid "RadioGit Info"
+msgstr "Informace o RadioGitu"
+
+msgid "Scroll"
+msgstr "Svitek"
+
+msgid "Search"
+msgstr "Vyhledávání"
+
+msgid "Search in this list..."
+msgstr "Hledat v tomto seznamu..."
+
+msgid "Server error %s"
+msgstr "Chyba serveru %s"
+
+msgid "Station %d / %d"
+msgstr "Stanice %d / %d"
+
+msgid "This folder is empty"
+msgstr "Tato složka je prázdná"
+
+msgid "Title"
+msgstr "Titul"
+
+msgid "WELCOME TO RADIOGIT PLUGIN BY LULULLA"
+msgstr "VÍTEJTE V RADIOGIT PLUGIN OD LULULLA"
+

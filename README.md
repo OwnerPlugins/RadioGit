@@ -1,7 +1,7 @@
 <h1 align="center">📻 RadioGit</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.0-blue" alt="Version">
+  <img src="https://img.shields.io/badge/version-2.1-blue" alt="Version">
 
   <a href="https://www.enigma2.net">
     <img src="https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg" alt="Enigma2">
