@@ -1,6 +1,6 @@
 #!/bin/bash
 
-version='2.1'
+version='2.2'
 changelog='- Popup when a new version is available\n- Missing skins and library added'
 
 TMPPATH=/tmp/RadioGit-install
