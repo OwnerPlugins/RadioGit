@@ -30,7 +30,7 @@ msgid "CH+/CH- or ▲/▼ = next/previous station"
 msgstr "CH+/CH- lub ▲/▼ = następna/poprzednia stacja"
 
 msgid "Close"
-msgstr "Zamknąć"
+msgstr "Zamknij"
 
 msgid "Codec"
 msgstr "Kodek"
@@ -48,7 +48,7 @@ msgid "Enjoy your music!"
 msgstr "Ciesz się muzyką!"
 
 msgid "Exit"
-msgstr "Wyjście"
+msgstr "Wyjdź"
 
 msgid ""
 "Export '%s' to a favourites bouquet?\n"

@@ -72,7 +72,7 @@ msgid "Enjoy your music!"
 msgstr "Aproveite sua música!"
 
 msgid "Exit"
-msgstr "Saída"
+msgstr "Sair"
 
 msgid ""
 "Export '%s' to a favourites bouquet?\n"
