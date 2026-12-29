@@ -4,12 +4,13 @@ __author__ = "Lululla"
 __email__ = "ekekaz@gmail.com"
 __copyright__ = 'Copyright (c) 2024-2026 Lululla'
 __license__ = "GPL-v2"
-__version__ = "2.2"
+__version__ = "2.3"
 
 from Components.Language import language
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 import gettext
 import os
+from .safe_text import checked
 
 
 PluginLanguageDomain = 'RadioGit'
@@ -34,12 +35,13 @@ def localeInit():
 
 if isDreambox:
     def _(txt):
-        return gettext.dgettext(PluginLanguageDomain, txt) if txt else ""
+        return checked(txt, gettext.dgettext(
+            PluginLanguageDomain, txt)) if txt else ""
 else:
     def _(txt):
         translated = gettext.dgettext(PluginLanguageDomain, txt)
         if translated:
-            return translated
+            return checked(txt, translated)
         else:
             print(("[%s] fallback to default translation for %s" %
                   (PluginLanguageDomain, txt)))
